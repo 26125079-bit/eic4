@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="VocabLab TOEIC" />
+  <meta name="theme-color" content="#4f46e5" id="metaThemeColor" />
+  <title>VocabLab – Ôn Luyện Từ Vựng TOEIC</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 44V20a4 4 0 0 1 4-4h22v28H22a4 4 0 0 0-4 4z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 28l4 4 9-9' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='36' fill='url(%23g)'/%3E%3Cpath d='M48 124V56a12 12 0 0 1 12-12h64v80H60a12 12 0 0 0-12 12z' fill='none' stroke='%23fff' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M70 80l14 14 26-26' fill='none' stroke='%23fff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    /* =====================================================================
+     * 1. DESIGN TOKENS & THEME (SLATE / INDIGO / EMERALD)
+     * ===================================================================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --text: #0f172a;
+      --text-soft: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-text: #4338ca;
+
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+
+      --rose: #e11d48;
+      --rose-hover: #be123c;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.22);
+
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-xl: 24px;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --surface-3: #334155;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --primary-text: #a5b4fc;
+
+      --emerald: #10b981;
+      --emerald-hover: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+
+      --rose: #f43f5e;
+      --rose-hover: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.18);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.72);
+    }
+
+    /* =====================================================================
+     * 2. BASE RESET & MOBILE-FIRST TYPOGRAPHY
+     * ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; max-width: 100vw; overflow-x: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5; -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    input, select, textarea { font-family: inherit; font-size: 16px; color: inherit; }
+    button { font-family: inherit; font-size: 14px; color: inherit; cursor: pointer; border: none; background: transparent; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    a { color: var(--primary-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px; padding: 1px 5px; border-radius: 5px; background: var(--surface-3);
+    }
+    pre.code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px; line-height: 1.48; background: #0f172a; color: #e2e8f0;
+      padding: 12px; border-radius: 10px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+    }
+    .hidden { display: none !important; }
+    .icon { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .icon-sm { width: 15px; height: 15px; flex-shrink: 0; }
+    .icon-lg { width: 22px; height: 22px; flex-shrink: 0; }
+    .icon-xl { width: 28px; height: 28px; flex-shrink: 0; }
+
+    /* =====================================================================
+     * 3. HEADER & QUIET AUTO-BACKUP / AUTO-SYNC STATUS PILL
+     * ===================================================================== */
+    .header {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--emerald));
+      color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+
+    .sync-pill {
+      min-height: 44px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid rgba(5, 150, 105, 0.35); background: var(--emerald-soft); color: var(--emerald);
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .sync-pill:hover { filter: brightness(0.97); }
+    .sync-pill:active { transform: scale(0.96); }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
+
+    .sync-pill.state-saving { border-color: rgba(79, 70, 229, 0.38); background: var(--primary-soft); color: var(--primary-text); }
+    .sync-pill.state-saving .sync-dot { background: var(--primary); animation: pulseDot 0.8s infinite; }
+
+    .sync-pill.state-offline { border-color: rgba(217, 119, 6, 0.42); background: var(--amber-soft); color: var(--amber); }
+    .sync-pill.state-offline .sync-dot { background: var(--amber); }
+
+    @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(1.45); } }
+
+    .voice-select {
+      min-height: 44px; padding: 0 8px; border-radius: 11px;
+      background: var(--primary-soft); color: var(--primary-text);
+      border: 1px solid transparent; font-weight: 700; font-size: 14px; outline: none; cursor: pointer;
+    }
+    .btn-icon {
+      min-width: 44px; min-height: 44px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft);
+      display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s, transform 0.12s;
+    }
+    .btn-icon:hover { background: var(--surface-3); }
+    .btn-icon:active { transform: scale(0.95); }
+
+    .btn {
+      min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: background 0.15s, transform 0.12s, box-shadow 0.15s; white-space: nowrap;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn-sm { min-height: 40px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--primary-hover), var(--primary)); }
+    .btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22); }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-hover); }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose:hover:not(:disabled) { background: var(--rose-hover); }
+    .btn-soft { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-3); }
+    .btn-soft-primary { background: var(--primary-soft); color: var(--primary-text); }
+    .btn-soft-amber { background: var(--amber-soft); color: var(--amber); }
+    .btn-soft-rose { background: var(--rose-soft); color: var(--rose); }
+
+    /* =====================================================================
+     * 4. MAIN LAYOUT, STATS, TABS & FILTERS
+     * ===================================================================== */
+    .main {
+      max-width: 1200px; margin: 0 auto;
+      padding: 16px 14px calc(104px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .header-inner { padding: 12px 20px; flex-wrap: nowrap; }
+      .main { padding: 20px 20px 104px; gap: 18px; }
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 14px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-sm);
+    }
+    .stat-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-size: 22px; font-weight: 800; line-height: 1.15; }
+
+    .tabs-bar {
+      display: flex; gap: 6px; padding: 6px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-sm);
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .mode-tab {
+      flex: 1 0 auto; min-height: 44px; padding: 0 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; color: var(--text-soft);
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
+    }
+    .mode-tab:hover { background: var(--surface-2); }
+    .mode-tab.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+    .input, .select, .textarea {
+      width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .textarea { min-height: 104px; resize: vertical; line-height: 1.5; }
+    .empty-state {
+      background: var(--surface); border: 2px dashed var(--border-strong); border-radius: var(--r-lg);
+      padding: 40px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .empty-icon { width: 60px; height: 60px; border-radius: 18px; background: var(--primary-soft); color: var(--primary-text); display: flex; align-items: center; justify-content: center; }
+
+    /* =====================================================================
+     * 5. STUDY MODES (FLASHCARD 3D, QUIZ, TYPING, MATCH, LIST)
+     * ===================================================================== */
+    .fc-wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .fc-scene { perspective: 1200px; height: 300px; cursor: pointer; user-select: none; }
+    @media (min-width: 640px) { .fc-scene { height: 330px; } }
+    .fc-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fc-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: var(--r-xl); padding: 20px 24px;
+      display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-md);
+    }
+    .fc-front { background: var(--surface); border: 2px solid var(--border); }
+    .fc-back { background: linear-gradient(135deg, #4338ca, #059669); color: #fff; transform: rotateY(180deg); }
+    .fc-main-text { font-size: clamp(24px, 5vw, 38px); font-weight: 800; text-align: center; word-break: break-word; letter-spacing: -0.02em; }
+    .fc-sub-text { font-size: 14px; text-align: center; opacity: 0.9; margin-top: 6px; }
+    .fc-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .quiz-opt {
+      width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 14px;
+      background: var(--surface-2); border: 2px solid var(--border);
+      display: flex; align-items: center; gap: 12px; text-align: left; font-weight: 600;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+    .quiz-opt.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); animation: shake 0.35s ease; }
+    .opt-letter { width: 30px; height: 30px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+
+    .match-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .match-grid { grid-template-columns: repeat(4, 1fr); } }
+    .match-card {
+      min-height: 82px; padding: 10px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface);
+      font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; word-break: break-word;
+    }
+    .match-card.side-en { color: var(--primary-text); }
+    .match-card.side-vi { background: var(--surface-2); }
+    .match-card.selected { background: var(--primary); border-color: var(--primary); color: #fff; transform: scale(1.02); }
+    .match-card.matched { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); opacity: 0.38; pointer-events: none; }
+    .match-card.wrong-shake { border-color: var(--rose); background: var(--rose-soft); animation: shake 0.35s ease; }
+
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .group-chip {
+      min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft); white-space: nowrap;
+    }
+    .group-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .group-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .group-header { padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .group-title { font-size: 14px; font-weight: 800; }
+    .word-row { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 12px; }
+    .word-row:last-child { border-bottom: none; }
+    .word-row:hover { background: var(--surface-2); }
+    .word-row.selected { background: var(--primary-soft); }
+    .word-check { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .word-content { flex: 1; min-width: 0; }
+    .word-en { font-size: 15px; font-weight: 800; }
+    .word-vi { font-size: 14px; color: var(--text-soft); }
+    .word-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
+    .word-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .action-icon-btn { width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); }
+    .action-icon-btn:hover { background: var(--surface-3); color: var(--text); }
+    .action-icon-btn.is-mastered { color: var(--emerald); background: var(--emerald-soft); }
+    .action-icon-btn.is-starred { color: var(--amber); background: var(--amber-soft); }
+    .action-icon-btn.is-danger:hover { color: var(--rose); background: var(--rose-soft); }
+
+    .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary-text); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-muted { background: var(--surface-3); color: var(--text-soft); }
+
+    /* =====================================================================
+     * 6. MODALS, 4-LAYER STATUS, SNAPSHOTS, QR BOX & SCANNER
+     * ===================================================================== */
+    .floating-bar {
+      position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      z-index: 40; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 16px;
+      border: 1px solid #334155; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 10px; white-space: nowrap;
+      animation: popIn 0.2s ease-out;
+    }
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 50; background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+    .modal-overlay.top-layer { z-index: 65; }
+    .modal-box {
+      width: 100%; max-width: 840px; max-height: 90dvh; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; overflow: hidden; animation: popIn 0.2s ease-out;
+    }
+    .modal-box-sm { max-width: 480px; }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .modal-tabs { display: flex; gap: 4px; padding: 8px 14px 0; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+    .modal-tabs::-webkit-scrollbar { display: none; }
+    .mtab-btn { min-height: 44px; padding: 0 12px; border-bottom: 2px solid transparent; font-size: 13px; font-weight: 700; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .mtab-btn.active { color: var(--primary-text); border-bottom-color: var(--primary); }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+    .layer-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .layer-grid { grid-template-columns: repeat(2, 1fr); } }
+    .layer-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .layer-title { font-size: 13px; font-weight: 800; }
+    .layer-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .qr-box {
+      background: #ffffff; padding: 12px; border-radius: 16px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; width: 224px; height: 224px; margin: 0 auto;
+    }
+    .qr-box canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+
+    .log-list { display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; }
+    .log-item { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+
+    .snap-item { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .preview-wrap { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+    .preview-toolbar { padding: 10px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .preview-scroll { max-height: 280px; overflow-y: auto; }
+    .preview-item { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .preview-item:last-child { border-bottom: none; }
+    .preview-grid { display: grid; grid-template-columns: 1fr; gap: 6px; padding-left: 28px; }
+    @media (min-width: 640px) { .preview-grid { grid-template-columns: 1.2fr 1.4fr 0.9fr; } }
+    .mini-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); font-size: 14px; outline: none; }
+
+    .dropzone { border: 2px dashed var(--border-strong); border-radius: var(--r-md); padding: 20px 14px; text-align: center; background: var(--surface-2); }
+    .scan-preview-box { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: #0f172a; display: flex; align-items: center; justify-content: center; max-height: 300px; }
+    .scan-preview-box canvas { max-width: 100%; max-height: 290px; object-fit: contain; display: block; }
+    .tool-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tool-btn { min-height: 40px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+    .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .progress-track { width: 100%; height: 8px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--emerald)); transition: width 0.2s ease; }
+
+    .alert-box { padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.48; border: 1px solid transparent; }
+    .alert-info { background: var(--primary-soft); border-color: rgba(79,70,229,0.25); }
+    .alert-warn { background: var(--amber-soft); border-color: rgba(217,119,6,0.3); }
+    .alert-error { background: var(--rose-soft); border-color: rgba(225,29,72,0.3); }
+    .alert-ok { background: var(--emerald-soft); border-color: rgba(5,150,105,0.3); }
+
+    .camera-stage { position: relative; width: 100%; background: #000; border-radius: var(--r-md); overflow: hidden; aspect-ratio: 4 / 3; }
+    .camera-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .camera-guide { position: absolute; inset: 8%; border: 2px dashed rgba(255,255,255,0.72); border-radius: 14px; pointer-events: none; }
+
+    .toast-stack { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); right: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+    .toast { pointer-events: auto; max-width: 440px; width: 100%; padding: 12px 14px; border-radius: 14px; box-shadow: var(--shadow-lg); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; animation: popIn 0.2s ease-out; }
+    @media (min-width: 640px) { .toast { width: auto; min-width: 260px; } }
+    .toast-success { background: #059669; color: #fff; }
+    .toast-error { background: #be123c; color: #fff; }
+    .toast-warning { background: #d97706; color: #fff; }
+    .toast-info { background: #1e293b; color: #f8fafc; }
+    .toast-btn { padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.22); color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .form-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-soft); margin-bottom: 5px; }
+    .spinner { width: 16px; height: 16px; border: 2.5px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 0.75s linear infinite; display: inline-block; }
+    .check-row { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .check-row input { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+
+    .text-sm { font-size: 13px; }
+    .text-xs { font-size: 12px; }
+    .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .flex-1 { flex: 1; min-width: 140px; }
+    .hide-mobile { display: none; }
+    @media (min-width: 640px) { .hide-mobile { display: inline; } }
+  </style>
+</head>
+<body>
+  <!-- CẤU HÌNH ĐỒNG BỘ NHÚNG SẴN (TỰ ĐỘNG ĐỒNG BỘ LIÊN THIẾT BỊ TRÊN GITHUB PAGES) -->
+  <script type="application/json" id="embedded-sync-config">{"firebaseConfig":{"apiKey":"AIzaSyCdS4LNBa94zrMZfs9aTNcA8TkiSLYaiXI","authDomain":"toei-68576.firebaseapp.com","projectId":"toei-68576","storageBucket":"toei-68576.firebasestorage.app","messagingSenderId":"451302517899","appId":"1:451302517899:web:dcb7e05affe334ea01f88e","measurementId":"G-R2M9J5CYPR"},"roomId":null,"autoCloud":true}</script>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="m9 9 2 2 4-4"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div class="brand-title">VocabLab <span style="color:var(--primary-text);">TOEIC</span></div>
+          <div class="brand-sub">Tự động sao lưu &amp; đồng bộ 4 lớp ngầm</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="openSyncBtn" class="sync-pill" type="button" title="Mở Trung tâm Tự động Sao lưu & Đồng bộ">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="syncPillLabel">Tự động sao lưu ✓</span>
+        </button>
+        <select id="voiceAccentSelect" class="voice-select" aria-label="Chọn giọng đọc">
+          <option value="en-US">US</option>
+          <option value="en-GB">UK</option>
+        </select>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Đổi giao diện Sáng / Tối">
+          <svg id="iconSun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="iconMoon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="openAddModalBtn" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Thêm<span class="hide-mobile"> từ mới</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+    <section class="stats-grid" aria-label="Thống kê">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--primary-soft);color:var(--primary-text);">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div><div class="stat-label">Tổng số từ</div><div id="statTotal" class="stat-value">0</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--emerald-soft);color:var(--emerald);">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div><div class="stat-label">Đã thuộc</div><div class="stat-value" style="color:var(--emerald);"><span id="statMastered">0</span> <span id="statMasteredPct" class="text-xs text-muted">(0%)</span></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--rose-soft);color:var(--rose);">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div><div class="stat-label">Từ hay sai</div><div id="statWeak" class="stat-value" style="color:var(--rose);">0</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--surface-2);color:var(--text-soft);">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div><div class="stat-label">Số nhóm</div><div id="statGroups" class="stat-value">0</div></div>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" aria-label="Chế độ học tập">
+      <button data-tab="flashcard" class="mode-tab">Flashcard 3D</button>
+      <button data-tab="quiz" class="mode-tab">Trắc nghiệm</button>
+      <button data-tab="typing" class="mode-tab">Gõ từ</button>
+      <button data-tab="match" class="mode-tab">Ghép thẻ</button>
+      <button data-tab="list" class="mode-tab active">Danh sách từ</button>
+    </nav>
+
+    <section class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+      <div class="flex-row">
+        <div class="flex-1" style="position:relative;">
+          <input id="globalSearch" type="text" class="input" placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt, ghi chú..." style="padding-left:38px;" />
+          <svg class="icon-sm text-muted" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <select id="filterGroup" class="select" style="flex:0 1 210px;" aria-label="Lọc nhóm"></select>
+        <select id="filterStatus" class="select" style="flex:0 1 180px;" aria-label="Lọc trạng thái">
+          <option value="all">Tất cả</option>
+          <option value="unmastered">Chưa thuộc</option>
+          <option value="mastered">Đã thuộc</option>
+          <option value="weak">Hay sai (Yếu)</option>
+          <option value="starred">Đánh dấu sao</option>
+        </select>
+      </div>
+      <div id="groupChips" class="chip-row" aria-label="Lọc nhanh nhóm"></div>
+    </section>
+
+    <!-- FLASHCARD 3D -->
+    <section id="tab-flashcard" class="tab-panel hidden">
+      <div id="fcEmpty"></div>
+      <div id="fcWrap" class="fc-wrap">
+        <div class="flex-between card" style="padding:10px 14px;">
+          <div class="flex-row">
+            <button id="fcDirBtn" class="btn btn-sm btn-soft-primary">Anh → Việt</button>
+            <button id="fcShuffleBtn" class="btn btn-sm btn-soft">Xáo trộn</button>
+          </div>
+          <span id="fcCounter" class="text-xs font-bold text-muted">1 / 73</span>
+        </div>
+        <div id="fcScene" class="fc-scene" title="Chạm hoặc nhấn Space để lật thẻ">
+          <div id="fcInner" class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="flex-between">
+                <span id="fcFrontGroup" class="badge badge-primary">Sight</span>
+                <div class="flex-row" style="gap:4px;">
+                  <button type="button" id="fcStarBtn" class="action-icon-btn" title="Đánh dấu sao">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </button>
+                  <button type="button" id="fcSpeakFront" class="action-icon-btn" title="Nghe phát âm">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div style="margin:auto 0;">
+                <div id="fcFrontText" class="fc-main-text">checking</div>
+                <div id="fcFrontMeta" class="fc-sub-text text-muted"></div>
+              </div>
+              <div style="text-align:center;">
+                <span id="fcMasteredBadge" class="badge badge-emerald hidden">Đã thuộc</span>
+                <span class="text-xs text-muted hide-mobile" style="margin-left:8px;">Space: lật • ← → hoặc vuốt</span>
+              </div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="flex-between">
+                <span id="fcBackGroup" class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Sight</span>
+                <button type="button" id="fcSpeakBack" class="action-icon-btn" style="color:#fff;background:rgba(255,255,255,0.16);" title="Nghe phát âm">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+              </div>
+              <div style="margin:auto 0;">
+                <div id="fcBackText" class="fc-main-text">kiểm tra</div>
+                <div id="fcBackSub" class="fc-sub-text"></div>
+                <div id="fcBackNote" class="fc-sub-text hidden" style="margin-top:10px;background:rgba(255,255,255,0.16);padding:6px 12px;border-radius:10px;font-size:12px;"></div>
+              </div>
+              <div style="text-align:center;font-size:12px;opacity:0.85;">Chạm để quay lại mặt trước</div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button id="fcPrevBtn" class="btn btn-soft">← <span class="hide-mobile">Trước</span></button>
+          <button id="fcUnmasterBtn" class="btn btn-soft-rose">Cần ôn</button>
+          <button id="fcMasterBtn" class="btn btn-emerald">Đã thuộc</button>
+          <button id="fcNextBtn" class="btn btn-soft"><span class="hide-mobile">Sau</span> →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="tab-quiz" class="tab-panel hidden">
+      <div id="quizEmpty"></div>
+      <div id="quizSetup" class="card" style="max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+        <h2 style="font-size:18px;font-weight:800;">Trắc nghiệm TOEIC</h2>
+        <div class="form-grid-2">
+          <div><label class="field-label" for="quizDir">Chiều hỏi</label><select id="quizDir" class="select"><option value="en-vi">Anh → Việt</option><option value="vi-en">Việt → Anh</option></select></div>
+          <div><label class="field-label" for="quizCount">Số câu hỏi</label><select id="quizCount" class="select"><option value="10">10 câu</option><option value="20">20 câu</option><option value="all">Tất cả từ đang lọc</option></select></div>
+        </div>
+        <button id="startQuizBtn" class="btn btn-primary" style="width:100%;">Bắt đầu làm bài</button>
+        <div id="quizHistoryPreview" class="hidden" style="border-top:1px solid var(--border);padding-top:12px;">
+          <div class="field-label">Lịch sử làm bài gần đây (tự động lưu &amp; đồng bộ)</div>
+          <div id="quizHistoryList" class="log-list" style="max-height:140px;"></div>
+        </div>
+      </div>
+      <div id="quizActive" class="hidden" style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px;">
+        <div class="card flex-between" style="padding:12px 16px;">
+          <strong id="quizProgress">Câu 1 / 10</strong>
+          <div class="flex-row"><span id="quizScoreLive" class="badge badge-emerald">Đúng: 0</span><button id="quizQuitBtn" class="btn btn-sm btn-soft">Thoát</button></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="flex-between">
+            <span id="quizGroupBadge" class="badge badge-primary">Sight</span>
+            <button id="quizSpeakBtn" class="action-icon-btn" title="Nghe phát âm"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+          </div>
+          <div style="text-align:center;padding:6px 0;"><div id="quizPromptHint" class="text-xs text-muted"></div><div id="quizPromptText" style="font-size:26px;font-weight:800;margin-top:4px;"></div></div>
+          <div id="quizOptions" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="quizFeedback" class="alert-box hidden"></div>
+          <div style="display:flex;justify-content:flex-end;"><button id="quizNextBtn" class="btn btn-primary hidden">Câu tiếp theo →</button></div>
+        </div>
+      </div>
+      <div id="quizResult" class="hidden" style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+        <div class="card" style="background:linear-gradient(135deg,var(--primary),var(--emerald));color:#fff;text-align:center;padding:28px 20px;">
+          <div style="font-size:12px;opacity:0.85;text-transform:uppercase;font-weight:700;">Kết quả</div>
+          <div id="quizFinalScore" style="font-size:44px;font-weight:800;margin:6px 0;">0.0 / 10</div>
+          <div id="quizFinalSummary" style="font-size:14px;opacity:0.9;"></div>
+          <div class="flex-row" style="justify-content:center;margin-top:16px;">
+            <button id="quizRetryWrongBtn" class="btn btn-sm hidden" style="background:#fbbf24;color:#0f172a;">Luyện lại câu sai</button>
+            <button id="quizRestartBtn" class="btn btn-sm" style="background:#fff;color:#4338ca;">Làm đề mới</button>
+          </div>
+        </div>
+        <div id="quizWrongWrap" class="card hidden"><h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Các câu làm sai</h3><div id="quizWrongList"></div></div>
+      </div>
+    </section>
+
+    <!-- TYPING -->
+    <section id="tab-typing" class="tab-panel hidden">
+      <div id="typingEmpty"></div>
+      <div id="typingWrap" class="card" style="max-width:580px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+        <div class="flex-between">
+          <div class="flex-row"><span id="typingGroup" class="badge badge-emerald">Work</span><span id="typingStreak" class="badge badge-amber">Chuỗi đúng: 0</span></div>
+          <span id="typingCounter" class="text-xs font-bold text-muted">1 / 73</span>
+        </div>
+        <div style="text-align:center;padding:6px 0;">
+          <div class="text-xs text-muted">Gõ từ tiếng Anh tương ứng với nghĩa:</div>
+          <div id="typingMeaning" style="font-size:26px;font-weight:800;margin-top:6px;"></div>
+          <div id="typingMeta" class="text-xs" style="color:var(--amber);margin-top:4px;"></div>
+        </div>
+        <div id="typingHintBox" class="alert-box alert-warn hidden" style="text-align:center;font-family:monospace;font-weight:700;letter-spacing:0.12em;"></div>
+        <form id="typingForm" style="display:flex;flex-direction:column;gap:10px;">
+          <input id="typingInput" type="text" class="input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nhập từ tiếng Anh..." style="text-align:center;font-size:18px;font-weight:700;min-height:50px;" />
+          <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;">
+            <button type="button" id="typingHintBtn" class="btn btn-soft-amber">Gợi ý</button>
+            <button type="button" id="typingSpeakBtn" class="btn btn-soft">Nghe</button>
+            <button type="submit" id="typingSubmitBtn" class="btn btn-primary">Kiểm tra</button>
+          </div>
+        </form>
+        <div id="typingFeedback" class="alert-box hidden" style="text-align:center;"></div>
+        <div class="flex-between">
+          <button type="button" id="typingRevealBtn" class="text-xs font-bold text-muted">Hiện đáp án / Bỏ qua</button>
+          <button type="button" id="typingNextBtn" class="btn btn-emerald hidden">Từ tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCHING -->
+    <section id="tab-match" class="tab-panel hidden">
+      <div id="matchEmpty"></div>
+      <div id="matchWrap" style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px;">
+        <div class="card flex-between" style="padding:12px 16px;">
+          <div class="flex-row" style="font-weight:800;font-size:14px;">
+            <span style="color:var(--primary-text);">Thời gian: <span id="matchTimer">00:00</span></span>
+            <span style="color:var(--text-soft);">Lượt: <span id="matchMoves">0</span></span>
+            <span style="color:var(--rose);">Sai: <span id="matchMistakes">0</span></span>
+          </div>
+          <div class="flex-row">
+            <select id="matchSize" class="select" style="width:auto;min-height:40px;padding:0 10px;"><option value="6">6 cặp</option><option value="8">8 cặp</option></select>
+            <button id="matchNewBtn" class="btn btn-sm btn-primary">Ván mới</button>
+          </div>
+        </div>
+        <div id="matchGrid" class="match-grid"></div>
+        <div id="matchWin" class="card hidden" style="text-align:center;background:linear-gradient(135deg,var(--emerald),var(--primary));color:#fff;padding:24px;">
+          <h3 style="font-size:20px;font-weight:800;">Hoàn thành xuất sắc!</h3>
+          <p id="matchWinText" style="margin-top:4px;opacity:0.9;"></p>
+          <button id="matchAgainBtn" class="btn" style="background:#fff;color:#4338ca;margin-top:14px;">Chơi ván mới</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIST -->
+    <section id="tab-list" class="tab-panel">
+      <div class="card flex-between" style="padding:12px 14px;margin-bottom:14px;">
+        <div class="flex-row">
+          <button id="selectAllBtn" class="btn btn-sm btn-soft">Chọn tất cả</button>
+          <button id="restoreBtn" class="btn btn-sm btn-soft-primary">Khôi phục 73 từ Track 6</button>
+        </div>
+        <div class="flex-row">
+          <button id="deleteGroupBtn" class="btn btn-sm btn-soft-amber hidden"></button>
+          <button id="deleteAllBtn" class="btn btn-sm btn-rose">Xóa toàn bộ từ</button>
+        </div>
+      </div>
+      <div id="vocabListContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </section>
+  </main>
+
+  <div id="floatingBar" class="floating-bar hidden">
+    <span class="text-sm font-bold">Đã chọn <span id="selectedCount" style="color:#fbbf24;">0</span> từ</span>
+    <button id="deleteSelectedBtn" class="btn btn-sm btn-rose">Xóa đã chọn</button>
+    <button id="cancelSelectBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;">Hủy</button>
+  </div>
+
+  <!-- ===================== MODAL: TRUNG TÂM TỰ ĐỘNG SAO LƯU & ĐỒNG BỘ ===================== -->
+  <div id="syncModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="syncModalTitle" class="modal-title">Trung tâm Tự động Sao lưu &amp; Đồng bộ</div>
+          <div class="text-xs text-muted">Mọi thay đổi đều được tự hiểu, sao lưu 4 lớp và đồng bộ ngầm — không cần bấm Lưu</div>
+        </div>
+        <button id="closeSyncModalBtn" class="btn-icon" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button data-stab="status" class="mtab-btn active">Trạng thái &amp; Nhật ký</button>
+        <button data-stab="snapshots" class="mtab-btn">Lịch sử sao lưu</button>
+        <button data-stab="cloud" class="mtab-btn">Cài đặt GitHub Pages</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- TAB 1: TRẠNG THÁI 4 LỚP & LIVE LOG -->
+        <div id="stab-status" class="stab-panel" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="layer-grid">
+            <div class="layer-card">
+              <div><div class="layer-title">1. Bộ nhớ nhanh (localStorage)</div><div class="layer-sub">Lưu tức thì &lt;5ms sau mỗi thao tác</div></div>
+              <span id="layer1Badge" class="badge badge-emerald">Hoạt động</span>
+            </div>
+            <div class="layer-card">
+              <div><div class="layer-title">2. Kho dự phòng (IndexedDB)</div><div class="layer-sub">Tự phục hồi nếu bộ nhớ nhanh bị xóa</div></div>
+              <span id="layer2Badge" class="badge badge-emerald">Đang bảo vệ</span>
+            </div>
+            <div class="layer-card">
+              <div><div class="layer-title">3. Đồng bộ đa tab</div><div class="layer-sub">BroadcastChannel + storage (&lt;100ms)</div></div>
+              <span id="layer3Badge" class="badge badge-emerald">Tự động</span>
+            </div>
+            <div class="layer-card">
+              <div><div class="layer-title">4. Đám mây liên thiết bị</div><div id="layer4Sub" class="layer-sub">Firebase Anonymous / GitHub Gist</div></div>
+              <span id="layer4Badge" class="badge badge-amber">Chưa gắn Cloud</span>
+            </div>
+          </div>
+
+          <div class="alert-box alert-info text-xs">
+            Sao lưu cục bộ 3 lớp (localStorage + IndexedDB + Snapshots) và đồng bộ đa tab luôn <strong>tự động 100% ngay lập tức</strong>. Riêng để PC và điện thoại tự đồng bộ chéo trên <strong>GitHub Pages</strong>, bạn chỉ cần gắn cấu hình đám mây <strong>1 lần duy nhất</strong> trong tab <strong>Cài đặt GitHub Pages</strong>.
+          </div>
+
+          <div class="card" style="background:var(--surface-2);padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+              <div style="font-size:13px;font-weight:800;">An toàn thủ công (.JSON)</div>
+              <span class="text-xs text-muted">Sao lưu gần nhất: <strong id="syncLastTime">Chưa có</strong></span>
+            </div>
+            <div class="form-grid-2">
+              <button type="button" id="syncExportJsonBtn" class="btn btn-sm btn-soft-primary">Tải file sao lưu (.json)</button>
+              <label class="btn btn-sm btn-emerald" style="cursor:pointer;"><input id="syncImportJsonInput" type="file" accept=".json,application/json" class="hidden" /><span>Nhập file sao lưu (.json)</span></label>
+            </div>
+            <div id="syncImportChoices" class="hidden form-grid-2">
+              <button type="button" id="syncImportMergeBtn" class="btn btn-sm btn-emerald">Gộp thông minh</button>
+              <button type="button" id="syncImportReplaceBtn" class="btn btn-sm btn-rose">Thay thế toàn bộ</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="field-label" style="margin:0;">Nhật ký tự động (30 sự kiện gần nhất)</span>
+              <button type="button" id="clearSyncLogBtn" class="text-xs font-bold text-muted">Xóa nhật ký</button>
+            </div>
+            <div id="syncLogList" class="log-list"><div class="text-xs text-muted">Chưa có sự kiện nào.</div></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LỊCH SỬ TỰ ĐỘNG SAO LƯU (ROLLING 20 SNAPSHOTS) -->
+        <div id="stab-snapshots" class="stab-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="alert-box alert-ok text-xs">
+            Mỗi khi dữ liệu thay đổi thực chất (thêm/sửa/xóa/khôi phục), hệ thống tự động chụp một bản lưu vào <strong>IndexedDB</strong> (tối đa 20 bản gần nhất, tự khử trùng lặp).
+          </div>
+          <div id="snapshotsList" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="text-xs text-muted" style="text-align:center;padding:18px;">Chưa có bản sao lưu nào.</div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CÀI ĐẶT TỰ ĐỘNG ĐỒNG BỘ LIÊN THIẾT BỊ (1 LẦN CHO GITHUB PAGES) -->
+        <div id="stab-cloud" class="stab-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div id="fbEnvNotice" class="alert-box alert-info text-xs"></div>
+
+          <div class="card" style="background:var(--surface-2);display:flex;flex-direction:column;gap:10px;">
+            <div class="flex-between">
+              <div class="font-bold text-sm">Mã phòng đồng bộ bí mật (Room ID – 28 ký tự)</div>
+              <button type="button" id="regenRoomBtn" class="btn btn-sm btn-soft">Tạo mã mới</button>
+            </div>
+            <div class="flex-row">
+              <input id="roomIdInput" class="input flex-1" style="font-family:monospace;font-size:13px;" placeholder="Dán Room ID..." />
+              <button type="button" id="saveRoomBtn" class="btn btn-sm btn-emerald">Lưu Room ID</button>
+            </div>
+            <div class="qr-box"><canvas id="cloudQrCanvas"></canvas></div>
+            <div style="text-align:center;">
+              <button type="button" id="copyCloudPairBtn" class="btn btn-sm btn-primary">Sao chép link ghép nối (#pair=...)</button>
+            </div>
+            <div class="text-xs text-muted" style="text-align:center;">Quét QR bằng camera điện thoại để tự ghép nối 1 lần — mã QR được vẽ 100% nội bộ.</div>
+          </div>
+
+          <details open style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:10px 14px;">
+            <summary style="cursor:pointer;font-size:13px;font-weight:700;">Cài đặt Firebase (1 lần duy nhất – Miễn phí 0đ)</summary>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+              <ol class="text-xs text-muted" style="padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+                <li>Vào <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> → Tạo dự án mới.</li>
+                <li>Bật <strong>Authentication → Sign-in method → Anonymous</strong>.</li>
+                <li>Tạo <strong>Firestore Database</strong> và dán Security Rules mẫu bên dưới.</li>
+                <li>Copy đoạn <code>const firebaseConfig = {...};</code> dán vào ô này:</li>
+              </ol>
+              <textarea id="fbConfigInput" class="textarea" rows="4" placeholder='Dán JSON hoặc nguyên đoạn const firebaseConfig = { apiKey: "...", ... };'></textarea>
+              <div class="flex-row">
+                <button type="button" id="fbSaveConfigBtn" class="btn btn-sm btn-primary">Lưu &amp; Tự động kết nối</button>
+                <button type="button" id="fbClearConfigBtn" class="btn btn-sm btn-soft-rose">Xóa cấu hình</button>
+              </div>
+
+              <div class="card" style="background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:8px;">
+                <div class="font-bold text-sm">Xuất file HTML gắn sẵn đồng bộ cho GitHub Pages</div>
+                <div class="text-xs text-muted">Khi upload file này lên GitHub Pages, mọi thiết bị mở link sẽ tự động kết nối &amp; đồng bộ ngầm mà không cần cài đặt gì thêm.</div>
+                <button type="button" id="bakeHtmlBtn" class="btn btn-sm btn-emerald">Tải file HTML đã gắn sẵn đồng bộ</button>
+                <div class="flex-between">
+                  <span class="field-label" style="margin:0;">Hoặc sao chép thẻ cấu hình để dán thay thế dòng <code>id="embedded-sync-config"</code>:</span>
+                  <button type="button" id="copyEmbeddedTagBtn" class="btn btn-sm btn-soft">Sao chép thẻ JSON</button>
+                </div>
+                <pre id="embeddedTagPreview" class="code-block"></pre>
+              </div>
+
+              <div>
+                <div class="flex-between" style="margin-bottom:4px;">
+                  <span class="field-label" style="margin:0;">Firestore Security Rules:</span>
+                  <button type="button" id="copyRulesBtn" class="btn btn-sm btn-soft">Sao chép Rules</button>
+                </div>
+                <pre id="fsRulesPre" class="code-block">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{roomId}/vocabSync/{docId} {
+      allow get, create, update, delete: if request.auth != null && roomId.size() >= 20;
+      allow list: if false;
+    }
+  }
+}</pre>
+              </div>
+            </div>
+          </details>
+
+          <details style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:10px 14px;">
+            <summary style="cursor:pointer;font-size:13px;font-weight:700;">Tùy chọn nâng cao: GitHub Gist tự động đồng bộ</summary>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+              <input id="gistTokenInput" type="password" class="input" placeholder="GitHub Token (ghp_..., quyền gist)" />
+              <input id="gistIdInput" type="text" class="input" placeholder="Gist ID (để trống nếu muốn tạo mới)" />
+              <div class="flex-row">
+                <button type="button" id="gistSaveBtn" class="btn btn-sm btn-primary">Lưu &amp; Bật tự động Gist</button>
+                <button type="button" id="gistDisconnectBtn" class="btn btn-sm btn-soft-rose">Xóa Token</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: + THÊM TỪ MỚI (4 TABS) ===================== -->
+  <div id="addModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="addModalTitle" class="modal-title">+ Thêm từ vựng mới</div>
+          <div class="text-xs text-muted">Nhập tay, Copy từ web, Dán danh sách nhanh hoặc Quét ảnh/PDF</div>
+        </div>
+        <button id="closeAddModalBtn" class="btn-icon" aria-label="Đóng">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button data-mtab="manual" class="mtab-btn">Nhập từng từ</button>
+        <button data-mtab="copyweb" class="mtab-btn active">Copy từ web</button>
+        <button data-mtab="bulk" class="mtab-btn">Dán danh sách nhanh</button>
+        <button data-mtab="scan" class="mtab-btn">Quét tài liệu (Ảnh/PDF)</button>
+      </div>
+      <div class="modal-body">
+        <!-- TAB 1: NHẬP TỪNG TỪ -->
+        <form id="mtab-manual" class="mtab-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="form-grid-2">
+            <div><label class="field-label" for="manEn">Từ tiếng Anh *</label><input id="manEn" required class="input" placeholder="VD: negotiate" /><div id="manDupWarn" class="text-xs hidden" style="color:var(--amber);margin-top:4px;font-weight:700;">Từ này đã có trong kho!</div></div>
+            <div><label class="field-label" for="manVi">Nghĩa tiếng Việt *</label><input id="manVi" required class="input" placeholder="VD: đàm phán" /></div>
+            <div><label class="field-label" for="manGroup">Nhóm</label><input id="manGroup" list="groupDatalist" class="input" placeholder="Work" /></div>
+            <div><label class="field-label" for="manPos">Loại từ</label><input id="manPos" class="input" placeholder="v, n, adj, adv" /></div>
+            <div><label class="field-label" for="manIpa">IPA</label><input id="manIpa" class="input" placeholder="/nɪˈɡəʊ.ʃi.eɪt/" /></div>
+            <div><label class="field-label" for="manNote">Ghi chú</label><input id="manNote" class="input" /></div>
+          </div>
+          <div class="form-grid-2">
+            <button type="submit" data-action="close" class="btn btn-primary">Lưu &amp; Đóng</button>
+            <button type="submit" data-action="next" class="btn btn-emerald">Lưu &amp; Thêm tiếp</button>
+          </div>
+        </form>
+
+        <!-- TAB 2: COPY TỪ WEB -->
+        <div id="mtab-copyweb" class="mtab-panel" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="flex-between">
+            <span class="text-xs text-muted">Dán từ Quizlet, Study4, Cambridge, Laban Dict, bảng HTML, Excel...</span>
+            <div class="flex-row">
+              <button type="button" id="pasteClipboardBtn" class="btn btn-sm btn-soft-primary">Dán Clipboard</button>
+              <button type="button" id="clearPasteBtn" class="btn btn-sm btn-soft">Xóa</button>
+            </div>
+          </div>
+          <textarea id="webPasteArea" class="textarea" rows="5" placeholder="Dán nội dung (Ctrl+V hoặc kéo thả văn bản từ web khác vào đây)..."></textarea>
+          <div id="urlHintBox" class="alert-box alert-warn hidden"><strong>Phát hiện đường link web.</strong> Hãy mở link đó, bôi đen danh sách từ → Copy → quay lại đây Dán (<code>Ctrl+V</code>).</div>
+          <div class="form-grid-2">
+            <div><label class="field-label" for="parseModeSelect">Tách cột</label>
+              <select id="parseModeSelect" class="select">
+                <option value="auto">Tự động nhận diện</option>
+                <option value="tab">Tab (Excel / Quizlet)</option>
+                <option value="colon">Dấu hai chấm (:)</option>
+                <option value="dash">Gạch ngang (-, –, —)</option>
+                <option value="eq">Dấu = hoặc →</option>
+                <option value="alt2">Xen kẽ 2 dòng (Anh / Việt)</option>
+              </select>
+            </div>
+            <div><label class="field-label" for="pasteGroupInput">Nhóm đích</label><input id="pasteGroupInput" list="groupDatalist" class="input" placeholder="Để trống = giữ nhóm tự nhận" /></div>
+          </div>
+          <div class="flex-between">
+            <label class="check-row"><input id="cleanGarbageChk" type="checkbox" checked /><span>Lọc rác web (Play/US/UK/số...)</span></label>
+            <div class="flex-row">
+              <select id="dupModeSelect" class="select" style="width:auto;min-height:40px;padding:0 10px;">
+                <option value="skip">Trùng: Bỏ qua</option>
+                <option value="update">Trùng: Cập nhật</option>
+                <option value="keep">Trùng: Giữ cả hai</option>
+              </select>
+              <button type="button" id="swapColsBtn" class="btn btn-sm btn-soft">⇄ Anh ↔ Việt</button>
+              <button type="button" id="aiParseTextBtn" class="btn btn-sm btn-soft-primary">AI Tách</button>
+            </div>
+          </div>
+          <div id="copyPreviewMount"></div>
+        </div>
+
+        <!-- TAB 3: DÁN DANH SÁCH NHANH -->
+        <div id="mtab-bulk" class="mtab-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="text-xs text-muted">Mỗi dòng một từ theo dạng <code>tiếng Anh: nghĩa tiếng Việt</code>, gạch ngang <code>-</code> hoặc cách bằng Tab.</div>
+          <input id="bulkGroupInput" list="groupDatalist" class="input" placeholder="Tên nhóm (VD: Unit 1)" />
+          <textarea id="bulkTextArea" class="textarea" rows="7" placeholder="schedule: lịch trình&#10;deadline - hạn chót&#10;negotiate	đàm phán"></textarea>
+          <button type="button" id="bulkAddBtn" class="btn btn-emerald">Thêm toàn bộ danh sách</button>
+        </div>
+
+        <!-- TAB 4: QUÉT TÀI LIỆU (ẢNH / PDF) -->
+        <div id="mtab-scan" class="mtab-panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <details style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:10px 14px;">
+            <summary style="cursor:pointer;font-size:13px;font-weight:700;">Gemini API Key (quét ảnh AI siêu chuẩn – lưu cục bộ)</summary>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+              <div class="flex-row">
+                <input id="geminiKeyInput" type="password" class="input flex-1" placeholder="AIza..." />
+                <button type="button" id="toggleKeyVisBtn" class="btn btn-sm btn-soft">Hiện</button>
+                <button type="button" id="saveKeyBtn" class="btn btn-sm btn-primary">Lưu Key</button>
+              </div>
+              <select id="geminiModelSelect" class="select">
+                <option value="auto">Tự động chọn model (ưu tiên gemini-3.5-flash-lite)</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              </select>
+            </div>
+          </details>
+
+          <div class="dropzone" id="scanDropzone">
+            <input id="scanFileInput" type="file" accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.webp,.heic" class="hidden" />
+            <input id="scanCameraFallbackInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:8px;">
+              <button type="button" id="openCameraBtn" class="btn btn-primary">Chụp ảnh</button>
+              <button type="button" id="pickFileBtn" class="btn btn-emerald">Chọn ảnh / PDF</button>
+            </div>
+            <div class="text-xs text-muted">Hỗ trợ PDF văn bản, PDF scan và ảnh sách chụp từ điện thoại.</div>
+          </div>
+
+          <div id="pdfControls" class="card hidden flex-between" style="padding:10px 14px;">
+            <div class="flex-row">
+              <button type="button" id="pdfPrevBtn" class="btn btn-sm btn-soft">‹ Trước</button>
+              <span id="pdfPageLabel" class="text-xs font-bold">Trang 1 / 1</span>
+              <button type="button" id="pdfNextBtn" class="btn btn-sm btn-soft">Sau ›</button>
+            </div>
+            <button type="button" id="pdfExtractTextBtn" class="btn btn-sm btn-emerald">Trích text PDF</button>
+          </div>
+
+          <div id="scanWorkspace" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="tool-row" style="justify-content:space-between;">
+              <div class="tool-row">
+                <button type="button" id="rotLeftBtn" class="tool-btn">↺ 90°</button>
+                <button type="button" id="rotRightBtn" class="tool-btn">↻ 90°</button>
+                <button type="button" data-crop="full" class="tool-btn crop-btn active">Toàn trang</button>
+                <button type="button" data-crop="left" class="tool-btn crop-btn">Trái</button>
+                <button type="button" data-crop="right" class="tool-btn crop-btn">Phải</button>
+                <button type="button" id="bwToggleBtn" class="tool-btn">Đen/Trắng</button>
+              </div>
+              <button type="button" id="clearScanBtn" class="tool-btn" style="color:var(--rose);">Xóa ảnh</button>
+            </div>
+            <div class="scan-preview-box"><canvas id="scanPreviewCanvas"></canvas></div>
+            <div class="form-grid-2">
+              <button type="button" id="scanWithGeminiBtn" class="btn btn-primary">Quét AI (Gemini)</button>
+              <button type="button" id="scanWithOcrBtn" class="btn btn-soft-primary">Quét OCR (Tesseract v5)</button>
+            </div>
+          </div>
+
+          <div id="scanProgressWrap" class="alert-box alert-info hidden" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="flex-between"><div class="flex-row"><span class="spinner"></span><span id="scanProgressText" class="text-sm font-bold">Đang xử lý...</span></div><button type="button" id="cancelScanBtn" class="btn btn-sm btn-soft-rose hidden">Hủy</button></div>
+            <div class="progress-track"><div id="scanProgressFill" class="progress-fill"></div></div>
+          </div>
+          <div id="scanErrorBox" class="alert-box alert-error hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS PHỤ -->
+  <div id="cameraModal" class="modal-overlay top-layer hidden"><div class="modal-box modal-box-sm"><div class="modal-head"><div class="modal-title">Chụp ảnh trang sách</div><button id="closeCameraBtn" class="btn-icon">×</button></div><div class="modal-body"><div class="camera-stage"><video id="cameraVideo" autoplay playsinline muted></video><div class="camera-guide"></div></div><div class="flex-between"><button id="switchCameraBtn" class="btn btn-soft">Đổi cam</button><button id="capturePhotoBtn" class="btn btn-primary">Chụp ngay</button></div></div></div></div>
+
+  <div id="editModal" class="modal-overlay top-layer hidden"><form id="editForm" class="modal-box modal-box-sm"><div class="modal-head"><div class="modal-title">Chỉnh sửa từ vựng</div><button type="button" id="closeEditBtn" class="btn-icon">×</button></div><div class="modal-body"><input id="editId" type="hidden" /><div class="form-grid-2"><div><label class="field-label">Tiếng Anh *</label><input id="editEn" required class="input" /></div><div><label class="field-label">Nghĩa tiếng Việt *</label><input id="editVi" required class="input" /></div><div><label class="field-label">Nhóm</label><input id="editGroup" list="groupDatalist" class="input" /></div><div><label class="field-label">Loại từ</label><input id="editPos" class="input" /></div><div><label class="field-label">IPA</label><input id="editIpa" class="input" /></div><div><label class="field-label">Ghi chú</label><input id="editNote" class="input" /></div></div><div class="form-grid-2"><button type="button" id="cancelEditBtn" class="btn btn-soft">Hủy</button><button type="submit" class="btn btn-primary">Lưu thay đổi</button></div></div></form></div>
+
+  <div id="deleteAllModal" class="modal-overlay top-layer hidden"><div class="modal-box modal-box-sm"><div class="modal-head"><div class="modal-title" style="color:var(--rose);">Xác nhận xóa toàn bộ?</div></div><div class="modal-body"><p id="deleteAllText" class="text-sm"></p><button id="deleteAllBackupBtn" class="btn btn-soft-primary" style="width:100%;">Tải file sao lưu (.json) trước</button><div class="form-grid-2"><button id="deleteAllCancelBtn" class="btn btn-soft">Hủy</button><button id="deleteAllConfirmBtn" class="btn btn-rose">Xóa toàn bộ ngay</button></div></div></div></div>
+
+  <div id="restoreModal" class="modal-overlay top-layer hidden"><div class="modal-box modal-box-sm"><div class="modal-head"><div class="modal-title">Khôi phục 73 từ Track 6</div></div><div class="modal-body"><p class="text-sm text-muted">Chọn cách khôi phục bộ từ vựng gốc Track 6 (7 nhóm, giữ nguyên ghi chú sửa tay):</p><button id="restoreMergeBtn" class="btn btn-emerald" style="width:100%;">Gộp thêm từ còn thiếu</button><button id="restoreReplaceBtn" class="btn btn-primary" style="width:100%;">Thay thế toàn bộ</button><button id="restoreCancelBtn" class="btn btn-soft" style="width:100%;">Hủy</button></div></div></div>
+
+  <div id="confirmModal" class="modal-overlay top-layer hidden"><div class="modal-box modal-box-sm"><div class="modal-head"><div id="confirmTitle" class="modal-title">Xác nhận</div></div><div class="modal-body"><p id="confirmMsg" class="text-sm"></p><div class="form-grid-2"><button id="confirmCancelBtn" class="btn btn-soft">Hủy</button><button id="confirmOkBtn" class="btn btn-rose">Đồng ý</button></div></div></div></div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <datalist id="groupDatalist"></datalist>
+
+  <script>
+    /* =====================================================================
+     * 1. STORAGE KEYS & 73 EXACT DEFAULT TRACK 6 TOEIC WORDS
+     * ===================================================================== */
+    const K = {
+      INIT: 'vocablab_initialized_v2',
+      WORDS: 'vocablab_words_v2',
+      DELETED: 'vocablab_deleted_v2',
+      RESET_AT: 'vocablab_reset_at',
+      PROGRESS: 'vocablab_progress_v2',
+      QUIZ_HIST: 'vocablab_quiz_history_v2',
+      SETTINGS: 'vocablab_settings_v2',
+      DIRTY: 'vocablab_sync_dirty',
+      ROOM_ID: 'vocablab_room_id_v2',
+      FB_CONFIG: 'vocablab_fb_config_v1',
+      GEMINI_KEY: 'vocablab_gemini_key_v2',
+      GEMINI_MODEL: 'vocablab_gemini_model_v2',
+      GIST_TOKEN: 'vocablab_gist_token_v1',
+      GIST_ID: 'vocablab_gist_id_v1',
+      LOG: 'vocablab_auto_log_v3',
+      LAST_SYNC: 'vocablab_last_sync_v3'
+    };
+
+    const IDB_NAME = 'VocabLabVaultDB';
+    const IDB_VER = 1;
+    const MAX_SNAPSHOTS = 20;
+    const MAX_CHUNK_BYTES = 650000; // Safe under Firestore 1MiB document limit
+
+    const DEFAULT_TRACK6 = [
+      // Sight (6)
+      ['t6_1','checking','kiểm tra','Sight',''],
+      ['t6_2','examining','kiểm tra, xem xét','Sight',''],
+      ['t6_3','inspecting','kiểm tra, xem xét, thanh tra, quan sát','Sight',''],
+      ['t6_4','looking at','nhìn vào','Sight',''],
+      ['t6_5','peering into','nhìn vào','Sight',''],
+      ['t6_6','reviewing','xem xét lại, ôn tập','Sight',''],
+      // Hand gesture (6)
+      ['t6_7','hanging up','treo lên','Hand gesture',''],
+      ['t6_8','holding','giữ, cầm nắm','Hand gesture',''],
+      ['t6_9','pointing at','chỉ vào','Hand gesture',''],
+      ['t6_10','reaching for','đạt đến','Hand gesture',''],
+      ['t6_11','taking an order','nhận một đơn đặt hàng','Hand gesture',''],
+      ['t6_12','paying for','trả tiền cho','Hand gesture',''],
+      // Work (16)
+      ['t6_13','adjusting','điều chỉnh','Work',''],
+      ['t6_14','lifting','nâng lên','Work',''],
+      ['t6_15','loading','tải, chất (hàng)','Work',''],
+      ['t6_16','mopping','lau chùi','Work',''],
+      ['t6_17','mowing','cắt cỏ','Work',''],
+      ['t6_18','carrying','mang','Work',''],
+      ['t6_19','cleaning','dọn dẹp','Work',''],
+      ['t6_20','filling','làm đầy, đổ đầy','Work',''],
+      ['t6_21','fixing [repairing]','sửa chữa','Work',''],
+      ['t6_22','pouring','đổ (vào)','Work',''],
+      ['t6_23','pulling','kéo','Work',''],
+      ['t6_24','pushing','đẩy','Work',''],
+      ['t6_25','stacking','xếp chồng','Work',''],
+      ['t6_26','sweeping','quét','Work',''],
+      ['t6_27','operating','điều hành, vận hành','Work',''],
+      ['t6_28','wiping','lau, chùi','Work',''],
+      // Posture (15)
+      ['t6_29','climbing','leo','Posture',''],
+      ['t6_30','lying on','nằm trên','Posture',''],
+      ['t6_31','leaning against','tựa lưng','Posture',''],
+      ['t6_32','riding on','cưỡi trên','Posture',''],
+      ['t6_33','sitting at','ngồi tại','Posture',''],
+      ['t6_34','standing in line','đứng theo hàng','Posture',''],
+      ['t6_35','waiting in line','xếp hàng chờ','Posture',''],
+      ['t6_36','boarding','lên máy bay','Posture',''],
+      ['t6_37','crossing','băng qua','Posture','bản gốc in nhầm "16ang qua", ghi chú tay sửa thành "băng qua"'],
+      ['t6_38','exciting','làm phấn khởi (v), thú vị (adj)','Posture',''],
+      ['t6_39','facing','đối mặt','Posture',''],
+      ['t6_40','waving','vẫy','Posture',''],
+      ['t6_41','walking along','đi dọc','Posture',''],
+      ['t6_42','talking on the telephone','nói chuyện điện thoại','Posture',''],
+      ['t6_43','trying (putting on)','thử mặc (quần áo)','Posture',''],
+      // Object noun (9)
+      ['t6_44','drawer','ngăn kéo','Object noun',''],
+      ['t6_45','mechanical part','bộ phận cơ khí','Object noun',''],
+      ['t6_46','microscope','kính hiển vi','Object noun',''],
+      ['t6_47','notepad','sổ tay','Object noun',''],
+      ['t6_48','photocopier','máy photocopy','Object noun',''],
+      ['t6_49','projector','máy chiếu','Object noun',''],
+      ['t6_50','rack','giá đỡ','Object noun',''],
+      ['t6_51','wheel','bánh xe','Object noun',''],
+      ['t6_52','work vest','áo vest công sở','Object noun',''],
+      // Collective inclusive noun (9)
+      ['t6_53','beverage','đồ uống','Collective inclusive noun',''],
+      ['t6_54','document','tài liệu','Collective inclusive noun',''],
+      ['t6_55','equipment','trang thiết bị','Collective inclusive noun',''],
+      ['t6_56','fabric','vải','Collective inclusive noun',''],
+      ['t6_57','grocery','tạp hóa','Collective inclusive noun',''],
+      ['t6_58','item','mục, hàng hóa','Collective inclusive noun','ghi chú tay "= goods"'],
+      ['t6_59','merchandise','hàng hóa','Collective inclusive noun',''],
+      ['t6_60','musical instrument','nhạc cụ','Collective inclusive noun',''],
+      ['t6_61','vehicle','phương tiện, xe cộ','Collective inclusive noun',''],
+      // Place – Location noun (12)
+      ['t6_62','archway','cổng vòm','Place – Location noun',''],
+      ['t6_63','cash register','máy tính tiền','Place – Location noun',''],
+      ['t6_64','ceiling','trần nhà','Place – Location noun',''],
+      ['t6_65','construction site','công trường','Place – Location noun',''],
+      ['t6_66','dock','bến tàu','Place – Location noun',''],
+      ['t6_67','fence','hàng rào','Place – Location noun',''],
+      ['t6_68','doorway','ô cửa','Place – Location noun',''],
+      ['t6_69','hallway','hành lang','Place – Location noun',''],
+      ['t6_70','outdoor market','chợ ngoài trời','Place – Location noun',''],
+      ['t6_71','pier','bến tàu','Place – Location noun',''],
+      ['t6_72','pillar','trụ cột','Place – Location noun',''],
+      ['t6_73','walkway','lối đi','Place – Location noun','']
+    ];
+
+    /* =====================================================================
+     * 2. HELPERS, HASHING & ZERO-API QR CANVAS RENDERER
+     * ===================================================================== */
+    const $ = id => document.getElementById(id);
+    const lsGet = (k, d = '') => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+    const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+
+    function randomBase62(len = 28) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, b => chars[b % chars.length]).join('');
+    }
+    function genId(p = 'w') { return `${p}_${Date.now().toString(36)}_${randomBase62(6)}`; }
+    function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+    function normSearch(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+    function normKey(s) { return (s || '').toLowerCase().trim().replace(/\s+/g, ' '); }
+    function shuffle(a) { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+    function toB64Url(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    function fromB64Url(b) { let s = b.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+    function fmtTime(ts) { if (!ts) return 'Chưa có'; const d = new Date(ts), p = n => String(n).padStart(2, '0'); return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
+    function fmtDateTime(ts) { if (!ts) return 'Chưa có'; const d = new Date(ts), p = n => String(n).padStart(2, '0'); return `${p(d.getHours())}:${p(d.getMinutes())} ${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`; }
+    function simpleHash(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(16);
+    }
+
+    function showToast(msg, type = 'success', actionLabel = null, actionFn = null, ms = 3200) {
+      const el = document.createElement('div');
+      el.className = `toast toast-${type}`;
+      const span = document.createElement('span'); span.textContent = msg; el.appendChild(span);
+      if (actionLabel && actionFn) {
+        ms = Math.max(ms, 5000);
+        const btn = document.createElement('button'); btn.className = 'toast-btn'; btn.textContent = actionLabel;
+        btn.onclick = () => { actionFn(); el.remove(); }; el.appendChild(btn);
+      }
+      $('toastStack').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, ms);
+    }
+
+    function copyText(text, okMsg = 'Đã sao chép!') {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(okMsg, 'success'); } catch (e) { showToast('Không thể sao chép tự động.', 'warning'); }
+      ta.remove();
+    }
+
+    function loadScriptOnce(src, checkFn) {
+      return new Promise((res, rej) => {
+        if (checkFn()) return res();
+        const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Không tải được thư viện ngoài.'));
+        document.head.appendChild(s);
+      });
+    }
+
+    const MiniQR = (() => {
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; EXP[i + 255] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+      const gmul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+      const rsGen = deg => { let p = [1]; for (let i = 0; i < deg; i++) { const np = new Array(p.length + 1).fill(0); for (let j = 0; j < p.length; j++) { np[j] ^= p[j]; np[j + 1] ^= gmul(p[j], EXP[i]); } p = np; } return p; };
+      const rsEnc = (data, ecLen) => { const gen = rsGen(ecLen), res = new Uint8Array(ecLen); for (let i = 0; i < data.length; i++) { const f = data[i] ^ res[0]; res.copyWithin(0, 1); res[ecLen - 1] = 0; if (f) for (let j = 0; j < ecLen; j++) res[j] ^= gmul(gen[j + 1], f); } return res; };
+      const VERS = [
+        [1,19,7,1,19,0,0,[]],[2,34,10,1,34,0,0,[6,18]],[3,55,15,1,55,0,0,[6,22]],[4,80,20,1,80,0,0,[6,26]],
+        [5,108,26,1,108,0,0,[6,30]],[6,136,18,2,68,0,0,[6,34]],[7,156,20,2,78,0,0,[6,22,38]],[8,194,24,2,97,0,0,[6,24,42]],
+        [9,232,30,2,116,0,0,[6,26,46]],[10,274,18,2,68,2,69,[6,28,50]],[11,324,20,4,81,0,0,[6,30,54]],[12,370,24,2,92,2,93,[6,32,58]],
+        [13,428,26,4,107,0,0,[6,34,62]],[14,461,30,3,115,1,116,[6,26,46,66]],[15,523,22,5,87,1,88,[6,26,48,70]],[16,589,24,5,98,1,99,[6,26,50,74]]
+      ];
+      function drawToCanvas(canvas, text) {
+        const bytes = new TextEncoder().encode(text);
+        const spec = VERS.find(v => bytes.length * 8 + (v[0] <= 9 ? 12 : 20) <= v[1] * 8);
+        if (!spec) {
+          const ctx = canvas.getContext('2d'); canvas.width = 200; canvas.height = 200;
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 200, 200);
+          ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Link quá dài', 100, 96); ctx.fillText('Hãy dùng nút Sao chép', 100, 114);
+          return false;
+        }
+        const [ver, totalData, ecLen, b1, d1, b2, d2, align] = spec;
+        const bits = []; const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        push(4, 4); push(bytes.length, ver <= 9 ? 8 : 16); bytes.forEach(b => push(b, 8));
+        push(0, Math.min(4, totalData * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+        const data = new Uint8Array(totalData);
+        for (let i = 0; i < bits.length / 8; i++) data[i] = bits.slice(i * 8, i * 8 + 8).reduce((a, b) => (a << 1) | b, 0);
+        for (let i = bits.length / 8, p = 0; i < totalData; i++, p ^= 1) data[i] = p ? 0x11 : 0xec;
+        const blocks = [], ecs = []; let off = 0;
+        for (let i = 0; i < b1; i++) { const bl = data.slice(off, off + d1); off += d1; blocks.push(bl); ecs.push(rsEnc(bl, ecLen)); }
+        for (let i = 0; i < b2; i++) { const bl = data.slice(off, off + d2); off += d2; blocks.push(bl); ecs.push(rsEnc(bl, ecLen)); }
+        const codewords = []; const maxD = Math.max(d1, d2);
+        for (let i = 0; i < maxD; i++) blocks.forEach(bl => { if (i < bl.length) codewords.push(bl[i]); });
+        for (let i = 0; i < ecLen; i++) ecs.forEach(ec => codewords.push(ec[i]));
+        const size = ver * 4 + 17;
+        const mod = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const resv = Array.from({ length: size }, () => new Uint8Array(size));
+        const setF = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = v ? 1 : 0; resv[r][c] = 1; } };
+        const df = (r0, c0) => { for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) setF(r0 + r, c0 + c, r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))); };
+        df(0, 0); df(0, size - 7); df(size - 7, 0);
+        for (let i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+        for (const r of align) for (const c of align) { if (resv[r][c]) continue; for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setF(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1); }
+        setF(size - 8, 8, 1);
+        for (let i = 0; i < 9; i++) { if (i !== 6) { resv[8][i] = 1; resv[i][8] = 1; } }
+        for (let i = 0; i < 8; i++) { resv[8][size - 1 - i] = 1; resv[size - 1 - i][8] = 1; }
+        const dataBits = []; codewords.forEach(cw => { for (let i = 7; i >= 0; i--) dataBits.push((cw >> i) & 1); });
+        let bi = 0, up = true;
+        for (let c = size - 1; c > 0; c -= 2) {
+          if (c === 6) c--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (const dc of [0, -1]) { const cc = c + dc; if (!resv[r][cc]) { const bit = bi < dataBits.length ? dataBits[bi++] : 0; mod[r][cc] = bit ^ ((r + cc) % 2 === 0 ? 1 : 0); } }
+          }
+          up = !up;
+        }
+        const fmt = 0x77c4;
+        for (let i = 0; i < 15; i++) {
+          const b = (fmt >> i) & 1;
+          if (i < 6) mod[i][8] = b; else if (i < 8) mod[i + 1][8] = b; else mod[size - 15 + i][8] = b;
+          if (i < 8) mod[8][size - i - 1] = b; else if (i < 9) mod[8][15 - i] = b; else mod[8][15 - i - 1] = b;
+        }
+        const quiet = 4, scale = Math.max(2, Math.floor(220 / (size + quiet * 2))), px = (size + quiet * 2) * scale;
+        canvas.width = px; canvas.height = px;
+        const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, px, px); ctx.fillStyle = '#0f172a';
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (mod[r][c] === 1) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+        return true;
+      }
+      return { drawToCanvas };
+    })();
+
+    /* =====================================================================
+     * 3. LAYER 2 & LAYER 3: INDEXEDDB MIRROR VAULT & ROLLING SNAPSHOTS
+     * ===================================================================== */
+    const VaultDB = {
+      db: null,
+      open() {
+        return new Promise((resolve, reject) => {
+          if (this.db) return resolve(this.db);
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB không được hỗ trợ.'));
+          const req = indexedDB.open(IDB_NAME, IDB_VER);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('vault')) db.createObjectStore('vault', { keyPath: 'key' });
+            if (!db.objectStoreNames.contains('snapshots')) db.createObjectStore('snapshots', { keyPath: 'id' });
+          };
+          req.onsuccess = e => { this.db = e.target.result; resolve(this.db); };
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async saveVault(payload) {
+        try {
+          const db = await this.open();
+          return await new Promise((res, rej) => {
+            const tx = db.transaction('vault', 'readwrite');
+            tx.objectStore('vault').put({ key: 'latest', updatedAt: Date.now(), payload });
+            tx.oncomplete = () => res(true);
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch (e) { return false; }
+      },
+      async loadVault() {
+        try {
+          const db = await this.open();
+          return await new Promise(res => {
+            const tx = db.transaction('vault', 'readonly');
+            const req = tx.objectStore('vault').get('latest');
+            req.onsuccess = () => res(req.result?.payload || null);
+            req.onerror = () => res(null);
+          });
+        } catch (e) { return null; }
+      },
+      async addSnapshot(reason, payload, contentHash) {
+        try {
+          const db = await this.open();
+          const all = await this.listSnapshots();
+          if (all.length > 0 && all[0].hash === contentHash) return false; // Deduplicated
+          const snap = {
+            id: `snap_${Date.now()}_${randomBase62(4)}`,
+            timestamp: Date.now(),
+            reason,
+            hash: contentHash,
+            wordCount: (payload.words || []).length,
+            payload
+          };
+          await new Promise((res, rej) => {
+            const tx = db.transaction('snapshots', 'readwrite');
+            tx.objectStore('snapshots').put(snap);
+            tx.oncomplete = () => res(true);
+            tx.onerror = () => rej(tx.error);
+          });
+          // Keep max 20 rolling snapshots
+          const updated = await this.listSnapshots();
+          if (updated.length > MAX_SNAPSHOTS) {
+            const toDel = updated.slice(MAX_SNAPSHOTS);
+            const tx = db.transaction('snapshots', 'readwrite');
+            const store = tx.objectStore('snapshots');
+            toDel.forEach(s => store.delete(s.id));
+          }
+          return true;
+        } catch (e) { return false; }
+      },
+      async listSnapshots() {
+        try {
+          const db = await this.open();
+          return await new Promise(res => {
+            const tx = db.transaction('snapshots', 'readonly');
+            const req = tx.objectStore('snapshots').getAll();
+            req.onsuccess = () => res((req.result || []).sort((a, b) => b.timestamp - a.timestamp));
+            req.onerror = () => res([]);
+          });
+        } catch (e) { return []; }
+      }
+    };
+
+    /* =====================================================================
+     * 4. CENTRALIZED STATE, NORMALIZATION & 3-WAY MERGE
+     * ===================================================================== */
+    const state = {
+      words: [], deleted: {}, resetAt: 0,
+      progress: {},        // { [wordId]: { mastered, starred, weak, updatedAt } }
+      quizHistory: [],     // [{ id, ts, score10, correct, total, dir }]
+      settings: { theme: 'light', accent: 'en-US', shuffle: false, updatedAt: 0 },
+      roomId: '', fbConfig: null, embeddedConfig: null,
+      activeTab: 'list',
+      filters: { search: '', group: 'all', status: 'all' },
+      selectedIds: new Set(),
+      fc: { list: [], idx: 0, flipped: false, dir: 'en-vi' },
+      quiz: { questions: [], idx: 0, correct: 0, wrong: [], answered: false, dir: 'en-vi' },
+      typing: { list: [], idx: 0, answered: false, hintLevel: 0, streak: 0 },
+      match: { cards: [], selected: [], matched: new Set(), mistakes: 0, moves: 0, seconds: 0, timer: null, locked: false },
+      previewItems: [], swappedCols: false, pendingImportData: null,
+      sync: { dirty: false, timer: null, lastSync: 0, log: [], lock: false, cloudReady: false, modeLabel: 'local', bc: null },
+      fb: { app: null, auth: null, db: null, user: null, modules: null, unsub: null, useCanvasFallback: false },
+      scan: { sourceBitmap: null, rotation: 0, crop: 'full', bw: false, pdfDoc: null, pdfPage: 1, ocrWorker: null, cameraStream: null, facingMode: 'environment' }
+    };
+
+    function normalizeWord(raw, fallbackTs = Date.now()) {
+      const en = String(raw.en ?? raw.word ?? '').trim();
+      const vi = String(raw.vi ?? raw.meaning ?? '').trim();
+      return {
+        id: raw.id || genId('w'),
+        en, vi,
+        group: String(raw.group || 'Chung').trim() || 'Chung',
+        note: String(raw.note || '').trim(),
+        ipa: String(raw.ipa || '').trim(),
+        pos: String(raw.pos || '').trim(),
+        updatedAt: Number(raw.updatedAt) || fallbackTs,
+        correct: Number(raw.correct ?? raw.correctCount) || 0,
+        wrong: Number(raw.wrong ?? raw.wrongCount) || 0,
+        mastery: Number(raw.mastery ?? (raw.mastered ? 1 : 0)) || 0,
+        starred: Boolean(raw.starred)
+      };
+    }
+
+    function buildDefaultWords() {
+      const base = 1700000000000;
+      return DEFAULT_TRACK6.map(([id, en, vi, group, note], i) =>
+        normalizeWord({ id, en, vi, group, note, updatedAt: base + i, correct: 0, wrong: 0, mastery: 0, starred: false }, base + i)
+      );
+    }
+
+    function getSnapshotPayload() {
+      return {
+        words: state.words,
+        deleted: state.deleted,
+        resetAt: state.resetAt,
+        progress: state.progress,
+        quizHistory: state.quizHistory,
+        settings: state.settings
+      };
+    }
+
+    function mergeDatasets(local, remote) {
+      const maxResetAt = Math.max(Number(local.resetAt) || 0, Number(remote.resetAt) || 0);
+      const mergedDeleted = {};
+      for (const [id, ts] of Object.entries(local.deleted || {})) {
+        const t = Number(ts) || 0; if (t > maxResetAt) mergedDeleted[id] = Math.max(mergedDeleted[id] || 0, t);
+      }
+      for (const [id, ts] of Object.entries(remote.deleted || {})) {
+        const t = Number(ts) || 0; if (t > maxResetAt) mergedDeleted[id] = Math.max(mergedDeleted[id] || 0, t);
+      }
+
+      const map = new Map();
+      for (const raw of [...(local.words || []), ...(remote.words || [])]) {
+        const w = normalizeWord(raw);
+        if (!w.en || !w.vi) continue;
+        if (maxResetAt > 0 && w.updatedAt <= maxResetAt) continue;
+        if (mergedDeleted[w.id] && mergedDeleted[w.id] >= w.updatedAt) continue;
+        if (!map.has(w.id)) {
+          map.set(w.id, w);
+        } else {
+          const p = map.get(w.id);
+          if (w.updatedAt > p.updatedAt) {
+            map.set(w.id, { ...w, correct: Math.max(w.correct, p.correct), wrong: Math.max(w.wrong, p.wrong) });
+          } else if (w.updatedAt === p.updatedAt) {
+            map.set(w.id, { ...p, correct: Math.max(p.correct, w.correct), wrong: Math.max(p.wrong, w.wrong), mastery: Math.max(p.mastery, w.mastery), starred: p.starred || w.starred });
+          }
+        }
+      }
+
+      // Merge progress
+      const mergedProgress = { ...(local.progress || {}) };
+      for (const [wid, rp] of Object.entries(remote.progress || {})) {
+        const lp = mergedProgress[wid];
+        if (!lp || (rp.updatedAt || 0) >= (lp.updatedAt || 0)) mergedProgress[wid] = rp;
+      }
+
+      // Merge quiz history (deduplicate by id)
+      const qMap = new Map();
+      for (const q of [...(local.quizHistory || []), ...(remote.quizHistory || [])]) {
+        if (q && q.id) qMap.set(q.id, q);
+      }
+      const quizHistory = Array.from(qMap.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 50);
+
+      // Merge settings by updatedAt
+      const ls = local.settings || {}, rs = remote.settings || {};
+      const settings = (rs.updatedAt || 0) > (ls.updatedAt || 0) ? { ...ls, ...rs } : { ...rs, ...ls };
+
+      return { words: Array.from(map.values()), deleted: mergedDeleted, resetAt: maxResetAt, progress: mergedProgress, quizHistory, settings };
+    }
+
+    /* =====================================================================
+     * 5. ZERO-TOUCH SINGLE MUTATION PIPELINE (`commitChange`)
+     * ===================================================================== */
+    function setPillState(cls, text) {
+      const p = $('openSyncBtn');
+      p.className = `sync-pill ${cls}`;
+      $('syncPillLabel').textContent = text;
+    }
+
+    function addLog(msg, isErr = false) {
+      state.sync.log.unshift({ ts: Date.now(), msg, isErr });
+      state.sync.log = state.sync.log.slice(0, 30);
+      lsSet(K.LOG, JSON.stringify(state.sync.log));
+      renderLogList();
+    }
+
+    function renderLogList() {
+      const box = $('syncLogList');
+      if (!state.sync.log.length) { box.innerHTML = `<div class="text-xs text-muted">Chưa có sự kiện nào.</div>`; return; }
+      box.innerHTML = state.sync.log.map(it => `
+        <div class="log-item">
+          <span style="color:${it.isErr ? 'var(--rose)' : 'var(--text)'};">${fmtTime(it.ts)} · ${escapeHtml(it.msg)}</span>
+        </div>`).join('');
+    }
+
+    function updateLayerBadges() {
+      $('layer4Badge').textContent = state.sync.cloudReady ? 'Đang đồng bộ' : (lsGet(K.GIST_TOKEN) && lsGet(K.GIST_ID) ? 'GitHub Gist' : 'Chưa gắn Cloud');
+      $('layer4Badge').className = `badge ${state.sync.cloudReady || (lsGet(K.GIST_TOKEN) && lsGet(K.GIST_ID)) ? 'badge-emerald' : 'badge-amber'}`;
+      $('syncLastTime').textContent = fmtTime(state.sync.lastSync);
+    }
+
+    function writeLocalStorage(payload) {
+      lsSet(K.INIT, 'true');
+      lsSet(K.WORDS, JSON.stringify(payload.words));
+      lsSet(K.DELETED, JSON.stringify(payload.deleted));
+      lsSet(K.RESET_AT, String(payload.resetAt || 0));
+      lsSet(K.PROGRESS, JSON.stringify(payload.progress || {}));
+      lsSet(K.QUIZ_HIST, JSON.stringify(payload.quizHistory || []));
+      lsSet(K.SETTINGS, JSON.stringify(payload.settings || {}));
+    }
+
+    async function flushBackgroundSync(reason, snapshotIt = true) {
+      const payload = getSnapshotPayload();
+      const hash = simpleHash(JSON.stringify({ w: payload.words, r: payload.resetAt, q: payload.quizHistory.length }));
+      // Layer 2: IndexedDB mirror
+      await VaultDB.saveVault(payload);
+      // Layer 3: Rolling snapshot (only substantive changes)
+      if (snapshotIt) {
+        const added = await VaultDB.addSnapshot(reason, payload, hash);
+        if (added) renderSnapshotsList();
+      }
+      // Layer 4a: Multi-tab broadcast
+      try { if (state.sync.bc) state.sync.bc.postMessage({ type: 'SYNC', payload }); } catch (e) {}
+
+      // Layer 4b: Cloud sync (Firebase / Gist)
+      if (!navigator.onLine) {
+        state.sync.dirty = true; lsSet(K.DIRTY, '1');
+        setPillState('state-offline', 'Đang chờ mạng · Đã sao lưu trên máy');
+        addLog(`Tự động sao lưu ${payload.words.length} từ (${reason} – Offline)`);
+        return;
+      }
+
+      if (state.fb.user) {
+        await pushFirebase(reason);
+      } else if (lsGet(K.GIST_TOKEN) && lsGet(K.GIST_ID)) {
+        await pushGist(reason);
+      } else {
+        state.sync.dirty = false; lsDel(K.DIRTY);
+        state.sync.lastSync = Date.now(); lsSet(K.LAST_SYNC, String(state.sync.lastSync));
+        setPillState('', 'Tự động sao lưu ✓');
+        addLog(`Tự động sao lưu ${payload.words.length} từ & tiến độ (${reason})`);
+        updateLayerBadges();
+      }
+    }
+
+    function commitChange(reason = 'Cập nhật dữ liệu', opts = { snapshot: true, immediate: false, refresh: false }) {
+      const payload = getSnapshotPayload();
+      // Layer 1: Instant localStorage write
+      writeLocalStorage(payload);
+      state.sync.dirty = true; lsSet(K.DIRTY, '1');
+      setPillState('state-saving', 'Đang sao lưu & đồng bộ...');
+
+      if (opts.refresh) refreshAll();
+      else updateStats();
+
+      if (state.sync.timer) clearTimeout(state.sync.timer);
+      if (opts.immediate) {
+        flushBackgroundSync(reason, opts.snapshot !== false);
+      } else {
+        state.sync.timer = setTimeout(() => flushBackgroundSync(reason, opts.snapshot !== false), 500);
+      }
+    }
+
+    /* =====================================================================
+     * 6. CLOUD SYNC: FIREBASE ANONYMOUS + CHUNKED FIRESTORE + GIST
+     * ===================================================================== */
+    function readEmbeddedSyncConfig() {
+      try {
+        const el = $('embedded-sync-config');
+        if (!el) return null;
+        const parsed = JSON.parse(el.textContent.trim() || '{}');
+        if (parsed && parsed.firebaseConfig && parsed.firebaseConfig.apiKey) return parsed;
+        return parsed || null;
+      } catch (e) { return null; }
+    }
+
+    function parseFirebaseConfigInput(raw) {
+      const s = (raw || '').trim(); if (!s) return null;
+      try { return JSON.parse(s); } catch (e) {}
+      const m = s.match(/\{[\s\S]*\}/); if (!m) return null;
+      const objStr = m[0].replace(/,\s*}/g, '}').replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
+      try { const p = JSON.parse(objStr); if (p.apiKey && p.projectId && p.appId) return p; } catch (e) {}
+      return null;
+    }
+
+    function getActiveFbConfig() {
+      // 1. Embedded JSON tag in HTML
+      const emb = readEmbeddedSyncConfig();
+      if (emb && emb.firebaseConfig && emb.firebaseConfig.apiKey) return { cfg: emb.firebaseConfig, roomId: emb.roomId, source: 'embedded' };
+      // 2. Preview runtime injected config
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try { return { cfg: JSON.parse(__firebase_config), source: 'env' }; } catch (e) {}
+      }
+      // 3. User-saved localStorage config
+      const saved = lsGet(K.FB_CONFIG);
+      if (saved) { const p = parseFirebaseConfigInput(saved); if (p) return { cfg: p, source: 'local' }; }
+      return null;
+    }
+
+    function buildPairUrl() {
+      const cfg = state.fbConfig;
+      const payload = cfg
+        ? { v: 3, r: state.roomId, c: { apiKey: cfg.apiKey, authDomain: cfg.authDomain || '', projectId: cfg.projectId, appId: cfg.appId } }
+        : { v: 3, r: state.roomId };
+      return `${window.location.href.split('#')[0]}#pair=${toB64Url(JSON.stringify(payload))}`;
+    }
+
+    function updateEmbeddedTagPreview() {
+      const obj = { firebaseConfig: state.fbConfig || null, roomId: state.roomId || null, autoCloud: true };
+      const tag = `<script type="application/json" id="embedded-sync-config">${JSON.stringify(obj)}<\/script>`;
+      if ($('embeddedTagPreview')) $('embeddedTagPreview').textContent = tag;
+      return tag;
+    }
+
+    async function ensureFirebase() {
+      if (state.fb.modules) return state.fb.modules;
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+      ]);
+      state.fb.modules = { appMod, authMod, fsMod };
+      return state.fb.modules;
+    }
+
+    function getSyncRefs() {
+      const { fsMod } = state.fb.modules;
+      if (state.fb.useCanvasFallback) {
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        return {
+          metaRef: fsMod.doc(state.fb.db, 'artifacts', appId, 'users', state.fb.user.uid, 'vocabSync', 'meta'),
+          chunkRef: i => fsMod.doc(state.fb.db, 'artifacts', appId, 'users', state.fb.user.uid, 'vocabSync', `chunk_${i}`)
+        };
+      }
+      return {
+        metaRef: fsMod.doc(state.fb.db, 'rooms', state.roomId, 'vocabSync', 'meta'),
+        chunkRef: i => fsMod.doc(state.fb.db, 'rooms', state.roomId, 'vocabSync', `chunk_${i}`)
+      };
+    }
+
+    async function initFirebase() {
+      const info = getActiveFbConfig();
+      const notice = $('fbEnvNotice');
+      if (!info) {
+        state.sync.cloudReady = false;
+        notice.className = 'alert-box alert-warn text-xs';
+        notice.innerHTML = 'Chưa gắn cấu hình đám mây trên trang này. Sao lưu cục bộ 3 lớp (localStorage + IndexedDB + Snapshots) &amp; đồng bộ đa tab <strong>đã tự động chạy 100%</strong>. Dán cấu hình Firebase bên dưới để đồng bộ tự động giữa máy tính &amp; điện thoại.';
+        updateLayerBadges();
+        MiniQR.drawToCanvas($('cloudQrCanvas'), buildPairUrl());
+        updateEmbeddedTagPreview();
+        return false;
+      }
+      state.fbConfig = info.cfg;
+      if (info.roomId && info.roomId.length >= 20) { state.roomId = info.roomId; lsSet(K.ROOM_ID, state.roomId); $('roomIdInput').value = state.roomId; }
+      MiniQR.drawToCanvas($('cloudQrCanvas'), buildPairUrl());
+      updateEmbeddedTagPreview();
+
+      try {
+        const { appMod, authMod, fsMod } = await ensureFirebase();
+        if (!state.fb.app) {
+          state.fb.app = appMod.initializeApp(info.cfg, 'vl_zero_touch');
+          state.fb.auth = authMod.getAuth(state.fb.app);
+          state.fb.db = fsMod.getFirestore(state.fb.app);
+        }
+        if (!state.fb.auth.currentUser) {
+          if (info.source === 'env' && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await authMod.signInWithCustomToken(state.fb.auth, __initial_auth_token);
+          } else {
+            await authMod.signInAnonymously(state.fb.auth);
+          }
+        }
+        state.fb.user = state.fb.auth.currentUser;
+        state.sync.cloudReady = true;
+        notice.className = 'alert-box alert-ok text-xs';
+        notice.textContent = info.source === 'env'
+          ? 'Đang tự động đồng bộ thời gian thực qua Firebase tích hợp sẵn (Anonymous Auth).'
+          : `Đang tự động đồng bộ thời gian thực (${info.cfg.projectId}) — không cần đăng nhập!`;
+        updateLayerBadges();
+        await pullFirebase();
+        attachFirebaseListener();
+        return true;
+      } catch (err) {
+        if ((err.code === 'permission-denied' || String(err.message).includes('permission')) && info.source === 'env' && !state.fb.useCanvasFallback) {
+          state.fb.useCanvasFallback = true;
+          await pullFirebase(); attachFirebaseListener(); return true;
+        }
+        state.sync.cloudReady = false;
+        addLog(`Kết nối Cloud lỗi: ${err.message}`, true);
+        updateLayerBadges();
+        return false;
+      }
+    }
+
+    function attachFirebaseListener() {
+      if (!state.fb.user || !state.fb.modules) return;
+      if (state.fb.unsub) state.fb.unsub();
+      const { fsMod } = state.fb.modules;
+      const { metaRef } = getSyncRefs();
+      state.fb.unsub = fsMod.onSnapshot(metaRef, async snap => {
+        if (!snap.exists()) return;
+        const meta = snap.data();
+        if ((meta.updatedAt || 0) <= state.sync.lastSync) return;
+        await pullFirebase(meta);
+      }, err => addLog(`Listener Cloud: ${err.message}`, true));
+    }
+
+    async function pullFirebase(existingMeta = null) {
+      if (!state.fb.user || state.sync.lock) return;
+      state.sync.lock = true;
+      try {
+        const { fsMod } = state.fb.modules;
+        const { metaRef, chunkRef } = getSyncRefs();
+        const meta = existingMeta || (await fsMod.getDoc(metaRef)).data();
+        if (!meta) { state.sync.lock = false; return pushFirebase('Khởi tạo Cloud'); }
+        const remoteWords = [];
+        for (let i = 0; i < (Number(meta.chunkCount) || 0); i++) {
+          const cs = await fsMod.getDoc(chunkRef(i));
+          if (cs.exists() && Array.isArray(cs.data().words)) remoteWords.push(...cs.data().words);
+        }
+        const merged = mergeDatasets(getSnapshotPayload(), {
+          words: remoteWords, deleted: meta.deleted || {}, resetAt: meta.resetAt || 0,
+          progress: meta.progress || {}, quizHistory: meta.quizHistory || [], settings: meta.settings || {}
+        });
+        state.words = merged.words; state.deleted = merged.deleted; state.resetAt = merged.resetAt;
+        state.progress = merged.progress; state.quizHistory = merged.quizHistory; state.settings = merged.settings;
+        writeLocalStorage(merged);
+        await VaultDB.saveVault(merged);
+        applySettingsUI();
+        refreshAll();
+        state.sync.lastSync = Date.now(); lsSet(K.LAST_SYNC, String(state.sync.lastSync));
+        setPillState('', 'Tự động đồng bộ ✓');
+        addLog(`Tự động đồng bộ từ Cloud (${state.words.length} từ)`);
+        updateLayerBadges();
+      } catch (e) { addLog(`Kéo Cloud lỗi: ${e.message}`, true); }
+      finally { state.sync.lock = false; }
+    }
+
+    async function pushFirebase(reason = 'Tự động lưu') {
+      if (!state.fb.user || state.sync.lock) return;
+      state.sync.lock = true;
+      try {
+        const { fsMod } = state.fb.modules;
+        const { metaRef, chunkRef } = getSyncRefs();
+        const chunks = []; let cur = [], bytes = 2;
+        for (const w of state.words) {
+          const sz = JSON.stringify(w).length + 1;
+          if (cur.length && bytes + sz > MAX_CHUNK_BYTES) { chunks.push(cur); cur = []; bytes = 2; }
+          cur.push(w); bytes += sz;
+        }
+        if (cur.length) chunks.push(cur);
+        const batch = fsMod.writeBatch(state.fb.db);
+        chunks.forEach((c, idx) => batch.set(chunkRef(idx), { index: idx, words: c }));
+        const now = Date.now();
+        batch.set(metaRef, {
+          updatedAt: now, resetAt: state.resetAt, chunkCount: chunks.length,
+          deleted: state.deleted, progress: state.progress,
+          quizHistory: state.quizHistory.slice(0, 30), settings: state.settings
+        });
+        await batch.commit();
+        state.sync.dirty = false; lsDel(K.DIRTY);
+        state.sync.lastSync = now; lsSet(K.LAST_SYNC, String(now));
+        setPillState('', 'Tự động đồng bộ ✓');
+        addLog(`Tự động đẩy Cloud ${state.words.length} từ (${reason})`);
+        updateLayerBadges();
+      } catch (e) {
+        state.sync.dirty = true; lsSet(K.DIRTY, '1');
+        setPillState('state-offline', 'Đang chờ mạng · Đã sao lưu trên máy');
+        addLog(`Đẩy Cloud lỗi: ${e.message}`, true);
+      } finally { state.sync.lock = false; }
+    }
+
+    async function pushGist(reason = 'Tự động lưu') {
+      const tk = lsGet(K.GIST_TOKEN), id = lsGet(K.GIST_ID);
+      if (!tk || !id) return;
+      try {
+        const payload = getSnapshotPayload();
+        const r = await fetch(`https://api.github.com/gists/${encodeURIComponent(id)}`, {
+          method: 'PATCH', headers: { Authorization: `Bearer ${tk}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ files: { 'vocablab.json': { content: JSON.stringify(payload) } } })
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        state.sync.dirty = false; lsDel(K.DIRTY);
+        state.sync.lastSync = Date.now(); lsSet(K.LAST_SYNC, String(state.sync.lastSync));
+        setPillState('', 'Tự động đồng bộ ✓');
+        addLog(`Tự động lưu GitHub Gist (${reason})`);
+        updateLayerBadges();
+      } catch (e) {
+        setPillState('state-offline', 'Đang chờ mạng · Đã sao lưu trên máy');
+        addLog(`Lỗi Gist: ${e.message}`, true);
+      }
+    }
+
+    async function renderSnapshotsList() {
+      const box = $('snapshotsList'); if (!box) return;
+      const snaps = await VaultDB.listSnapshots();
+      if (!snaps.length) { box.innerHTML = `<div class="text-xs text-muted" style="text-align:center;padding:18px;">Chưa có bản sao lưu tự động nào.</div>`; return; }
+      box.innerHTML = snaps.map(s => `
+        <div class="snap-item">
+          <div>
+            <div style="font-size:13px;font-weight:800;">${escapeHtml(s.reason)}</div>
+            <div class="text-xs text-muted">${fmtDateTime(s.timestamp)} · <strong>${s.wordCount} từ</strong></div>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-sm btn-soft-primary" onclick="downloadSnapshot('${s.id}')">Tải .json</button>
+            <button type="button" class="btn btn-sm btn-emerald" onclick="restoreSnapshot('${s.id}')">Khôi phục bản này</button>
+          </div>
+        </div>`).join('');
+    }
+    window.downloadSnapshot = async id => {
+      const s = (await VaultDB.listSnapshots()).find(x => x.id === id); if (!s) return;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(s.payload, null, 2)], { type: 'application/json' }));
+      a.download = `vocablab_snapshot_${s.timestamp}.json`; a.click();
+    };
+    window.restoreSnapshot = async id => {
+      const s = (await VaultDB.listSnapshots()).find(x => x.id === id); if (!s) return;
+      const diff = s.wordCount - state.words.length;
+      const diffTxt = diff === 0 ? 'bằng hiện tại' : (diff > 0 ? `+${diff} từ so với hiện tại` : `${diff} từ so với hiện tại`);
+      openConfirm('Khôi phục bản sao lưu?', `Bản lúc ${fmtDateTime(s.timestamp)} có ${s.wordCount} từ (${diffTxt}).`, () => {
+        state.words = (s.payload.words || []).map(w => normalizeWord(w));
+        state.deleted = s.payload.deleted || {};
+        state.resetAt = Date.now();
+        state.progress = s.payload.progress || {};
+        state.quizHistory = s.payload.quizHistory || [];
+        commitChange('Khôi phục từ Snapshot', { snapshot: true, immediate: true, refresh: true });
+        $('syncModal').classList.add('hidden');
+        showToast(`Đã khôi phục ${state.words.length} từ!`, 'success');
+      });
+    };
+
+    /* =====================================================================
+     * 7. STUDY MODES & UI RENDERING
+     * ===================================================================== */
+    function speakText(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text.replace(/\[.*?\]|\(.*?\)/g, '').trim() || text);
+        u.lang = state.settings.accent || 'en-US'; u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function applySettingsUI() {
+      const dark = state.settings.theme === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      $('iconSun').classList.toggle('hidden', !dark);
+      $('iconMoon').classList.toggle('hidden', dark);
+      $('voiceAccentSelect').value = state.settings.accent || 'en-US';
+    }
+
+    function getFiltered() {
+      const q = normSearch(state.filters.search.trim());
+      return state.words.filter(w => {
+        if (state.filters.group !== 'all' && w.group !== state.filters.group) return false;
+        if (state.filters.status === 'mastered' && !w.mastery) return false;
+        if (state.filters.status === 'unmastered' && w.mastery) return false;
+        if (state.filters.status === 'weak' && !(w.wrong > 0)) return false;
+        if (state.filters.status === 'starred' && !w.starred) return false;
+        if (q && !normSearch(`${w.en} ${w.vi} ${w.note} ${w.pos} ${w.group}`).includes(q)) return false;
+        return true;
+      });
+    }
+
+    function emptyHtml(isZero) {
+      if (isZero) return `<div class="empty-state"><div class="empty-icon"><svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/></svg></div><div style="font-size:17px;font-weight:800;">Kho từ đang trống (0 từ)</div><div class="flex-row"><button class="btn btn-primary" onclick="openAddModal('copyweb')">+ Thêm từ mới</button><button class="btn btn-emerald" onclick="$('restoreModal').classList.remove('hidden')">Khôi phục 73 từ Track 6</button></div></div>`;
+      return `<div class="empty-state"><div style="font-weight:700;">Không có từ khớp bộ lọc.</div><button class="btn btn-sm btn-soft-primary" onclick="resetFilters()">Xóa bộ lọc</button></div>`;
+    }
+    window.resetFilters = () => { state.filters = { search: '', group: 'all', status: 'all' }; $('globalSearch').value = ''; $('filterGroup').value = 'all'; $('filterStatus').value = 'all'; refreshAll(); };
+
+    function syncGroups() {
+      const groups = [...new Set(state.words.map(w => w.group || 'Chung'))];
+      $('filterGroup').innerHTML = `<option value="all">Tất cả nhóm (${groups.length})</option>` + groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+      if (!groups.includes(state.filters.group)) state.filters.group = 'all';
+      $('filterGroup').value = state.filters.group;
+      $('groupDatalist').innerHTML = groups.map(g => `<option value="${escapeHtml(g)}"></option>`).join('');
+      $('groupChips').innerHTML = ['all', ...groups].map(g => `<button type="button" class="group-chip ${state.filters.group === g ? 'active' : ''}" onclick="setGroupChip('${escapeHtml(g).replace(/'/g, "\\'")}')">${g === 'all' ? 'Tất cả' : escapeHtml(g)}</button>`).join('');
+      $('deleteGroupBtn').classList.toggle('hidden', state.filters.group === 'all');
+      if (state.filters.group !== 'all') $('deleteGroupBtn').textContent = `Xóa nhóm "${state.filters.group}"`;
+    }
+    window.setGroupChip = g => { state.filters.group = g; refreshAll(); };
+
+    function updateStats() {
+      const total = state.words.length, m = state.words.filter(w => w.mastery).length;
+      $('statTotal').textContent = total; $('statMastered').textContent = m;
+      $('statMasteredPct').textContent = `(${total ? Math.round((m / total) * 100) : 0}%)`;
+      $('statWeak').textContent = state.words.filter(w => w.wrong > 0).length;
+      $('statGroups').textContent = new Set(state.words.map(w => w.group)).size;
+      $('deleteAllBtn').disabled = total === 0;
+    }
+    function updateFloatingBar() {
+      for (const id of [...state.selectedIds]) if (!state.words.some(w => w.id === id)) state.selectedIds.delete(id);
+      $('floatingBar').classList.toggle('hidden', !(state.selectedIds.size > 0 && state.activeTab === 'list'));
+      $('selectedCount').textContent = state.selectedIds.size;
+    }
+    function renderQuizHistory() {
+      const wrap = $('quizHistoryPreview'), list = $('quizHistoryList');
+      if (!state.quizHistory.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      list.innerHTML = state.quizHistory.slice(0, 8).map(q => `<div class="log-item"><span><strong>${q.score10}/10</strong> (${q.correct}/${q.total} câu) · ${q.dir === 'en-vi' ? 'Anh→Việt' : 'Việt→Anh'}</span><span class="text-xs text-muted">${fmtDateTime(q.ts)}</span></div>`).join('');
+    }
+    function refreshAll() { syncGroups(); updateStats(); updateFloatingBar(); renderList(); resetFlashcard(state.settings.shuffle); resetTyping(true); renderQuizHistory(); if (state.activeTab === 'quiz') renderQuizSetupState(); if (state.activeTab === 'match') startMatchGame(); }
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
+      updateFloatingBar();
+      if (tab === 'list') renderList(); if (tab === 'flashcard') renderFlashcard(); if (tab === 'quiz') { renderQuizSetupState(); renderQuizHistory(); } if (tab === 'typing') renderTyping(); if (tab === 'match') startMatchGame();
+    }
+
+    function renderList() {
+      const c = $('vocabListContainer');
+      if (!state.words.length) { c.innerHTML = emptyHtml(true); return; }
+      const flt = getFiltered(); if (!flt.length) { c.innerHTML = emptyHtml(false); return; }
+      const byG = {}; flt.forEach(w => (byG[w.group] = byG[w.group] || []).push(w));
+      c.innerHTML = Object.entries(byG).map(([g, items]) => `
+        <div class="group-block">
+          <div class="group-header">
+            <div class="flex-row"><span class="group-title">${escapeHtml(g)}</span><span class="badge badge-primary">${items.length} từ</span></div>
+            <button class="btn btn-sm btn-soft-rose" onclick="confirmDeleteGroup('${escapeHtml(g).replace(/'/g, "\\'")}')">Xóa nhóm</button>
+          </div>
+          ${items.map(w => `
+            <div class="word-row ${state.selectedIds.has(w.id) ? 'selected' : ''}">
+              <input type="checkbox" class="word-check" ${state.selectedIds.has(w.id) ? 'checked' : ''} onchange="toggleSelect('${w.id}',this.checked)" />
+              <div class="word-content">
+                <div><span class="word-en">${escapeHtml(w.en)}</span>${w.pos ? ` <span class="badge badge-muted">${escapeHtml(w.pos)}</span>` : ''}${w.ipa ? ` <span class="text-xs text-muted" style="font-family:monospace;">${escapeHtml(w.ipa)}</span>` : ''}</div>
+                <div class="word-vi">${escapeHtml(w.vi)}</div>
+                ${(w.note || w.mastery || w.wrong > 0 || w.starred) ? `<div class="word-meta">${w.starred ? `<span class="badge badge-amber">Đã gắn sao</span>` : ''}${w.mastery ? `<span class="badge badge-emerald">Đã thuộc</span>` : ''}${w.wrong > 0 ? `<span class="badge badge-rose">Sai ${w.wrong} lần</span>` : ''}${w.note ? `<span class="badge badge-muted">${escapeHtml(w.note)}</span>` : ''}</div>` : ''}
+              </div>
+              <div class="word-actions">
+                <button class="action-icon-btn" onclick="speakById('${w.id}')" title="Nghe phát âm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                <button class="action-icon-btn ${w.starred ? 'is-starred' : ''}" onclick="toggleStar('${w.id}')" title="Đánh dấu sao"><svg class="icon-sm" viewBox="0 0 24 24" fill="${w.starred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="action-icon-btn ${w.mastery ? 'is-mastered' : ''}" onclick="toggleMaster('${w.id}')" title="Đã thuộc"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></button>
+                <button class="action-icon-btn" onclick="openEditModal('${w.id}')" title="Sửa"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="action-icon-btn is-danger" onclick="deleteSingle('${w.id}')" title="Xóa"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+              </div>
+            </div>`).join('')}
+        </div>`).join('');
+    }
+    window.toggleSelect = (id, chk) => { if (chk) state.selectedIds.add(id); else state.selectedIds.delete(id); updateFloatingBar(); renderList(); };
+    window.speakById = id => { const w = state.words.find(x => x.id === id); if (w) speakText(w.en); };
+    window.toggleStar = id => {
+      const w = state.words.find(x => x.id === id); if (!w) return;
+      w.starred = !w.starred; w.updatedAt = Date.now();
+      state.progress[id] = { mastered: !!w.mastery, starred: w.starred, weak: w.wrong > 0, updatedAt: w.updatedAt };
+      commitChange(`Đánh dấu sao "${w.en}"`, { snapshot: false, refresh: false });
+      renderList(); if (state.activeTab === 'flashcard') renderFlashcard();
+    };
+    window.toggleMaster = id => {
+      const w = state.words.find(x => x.id === id); if (!w) return;
+      w.mastery = w.mastery ? 0 : 1; w.updatedAt = Date.now();
+      state.progress[id] = { mastered: !!w.mastery, starred: !!w.starred, weak: w.wrong > 0, updatedAt: w.updatedAt };
+      commitChange(`Cập nhật tiến độ "${w.en}"`, { snapshot: false, refresh: false });
+      renderList();
+    };
+    window.deleteSingle = id => {
+      const i = state.words.findIndex(x => x.id === id); if (i === -1) return;
+      const rem = state.words[i]; state.words.splice(i, 1); state.deleted[id] = Date.now(); state.selectedIds.delete(id);
+      commitChange(`Xóa từ "${rem.en}"`, { snapshot: true, refresh: true });
+      showToast(`Đã xóa "${rem.en}"`, 'info', 'Hoàn tác', () => {
+        delete state.deleted[id]; rem.updatedAt = Date.now(); state.words.splice(Math.min(i, state.words.length), 0, rem);
+        commitChange(`Hoàn tác xóa "${rem.en}"`, { snapshot: true, refresh: true });
+      }, 5000);
+    };
+    window.confirmDeleteGroup = g => {
+      const ts = state.words.filter(w => w.group === g);
+      openConfirm(`Xóa nhóm "${g}"?`, `Xóa ${ts.length} từ trong nhóm này.`, () => {
+        const now = Date.now(); ts.forEach(w => { state.deleted[w.id] = now; });
+        state.words = state.words.filter(w => w.group !== g);
+        commitChange(`Xóa nhóm "${g}"`, { snapshot: true, immediate: true, refresh: true });
+      });
+    };
+
+    // Flashcard
+    function resetFlashcard(doShuf) { const l = getFiltered(); state.fc.list = doShuf ? shuffle(l) : l; state.fc.idx = Math.min(state.fc.idx, Math.max(0, state.fc.list.length - 1)); state.fc.flipped = false; renderFlashcard(); }
+    function renderFlashcard() {
+      const ok = state.fc.list.length > 0; $('fcWrap').classList.toggle('hidden', !ok); $('fcEmpty').innerHTML = ok ? '' : emptyHtml(!state.words.length); if (!ok) return;
+      const w = state.fc.list[state.fc.idx], enVi = state.fc.dir === 'en-vi';
+      $('fcCounter').textContent = `${state.fc.idx + 1} / ${state.fc.list.length}`;
+      $('fcFrontGroup').textContent = w.group; $('fcBackGroup').textContent = w.group;
+      $('fcFrontText').textContent = enVi ? w.en : w.vi;
+      $('fcFrontMeta').textContent = enVi ? [w.pos, w.ipa].filter(Boolean).join(' • ') : '';
+      $('fcBackText').textContent = enVi ? w.vi : w.en;
+      $('fcBackSub').textContent = enVi ? [w.en, w.ipa].filter(Boolean).join(' ') : w.vi;
+      $('fcBackNote').textContent = w.note || ''; $('fcBackNote').classList.toggle('hidden', !w.note);
+      $('fcMasteredBadge').classList.toggle('hidden', !w.mastery);
+      $('fcStarBtn').classList.toggle('is-starred', !!w.starred);
+      $('fcInner').classList.toggle('flipped', state.fc.flipped);
+    }
+
+    // Quiz
+    function renderQuizSetupState() {
+      const ok = getFiltered().length > 0;
+      if (!ok) { $('quizEmpty').innerHTML = emptyHtml(!state.words.length); $('quizSetup').classList.add('hidden'); $('quizActive').classList.add('hidden'); $('quizResult').classList.add('hidden'); }
+      else { $('quizEmpty').innerHTML = ''; if ($('quizActive').classList.contains('hidden') && $('quizResult').classList.contains('hidden')) $('quizSetup').classList.remove('hidden'); }
+    }
+    function startQuiz(pool) {
+      if (pool.length < 4) return showToast('Cần ít nhất 4 từ để làm trắc nghiệm.', 'warning');
+      const dir = $('quizDir').value, cnt = $('quizCount').value, p = shuffle(pool);
+      const limit = cnt === 'all' ? p.length : Math.min(Number(cnt), p.length);
+      state.quiz.dir = dir;
+      state.quiz.questions = p.slice(0, limit).map(t => {
+        const dist = shuffle(state.words.filter(x => x.id !== t.id && x.vi !== t.vi)).slice(0, 3);
+        return { item: t, dir, opts: shuffle([t, ...dist]).map(o => ({ id: o.id, text: dir === 'en-vi' ? o.vi : o.en })) };
+      });
+      state.quiz.idx = 0; state.quiz.correct = 0; state.quiz.wrong = [];
+      $('quizSetup').classList.add('hidden'); $('quizResult').classList.add('hidden'); $('quizActive').classList.remove('hidden'); renderQuizQ();
+    }
+    function renderQuizQ() {
+      const q = state.quiz.questions[state.quiz.idx]; state.quiz.answered = false;
+      $('quizProgress').textContent = `Câu ${state.quiz.idx + 1} / ${state.quiz.questions.length}`;
+      $('quizScoreLive').textContent = `Đúng: ${state.quiz.correct}`;
+      $('quizGroupBadge').textContent = q.item.group;
+      $('quizPromptHint').textContent = q.dir === 'en-vi' ? 'Chọn nghĩa tiếng Việt đúng' : 'Chọn từ tiếng Anh tương ứng';
+      $('quizPromptText').textContent = q.dir === 'en-vi' ? q.item.en : q.item.vi;
+      $('quizFeedback').classList.add('hidden'); $('quizNextBtn').classList.add('hidden');
+      $('quizOptions').innerHTML = q.opts.map((o, i) => `<button type="button" class="quiz-opt" data-oid="${o.id}"><span class="opt-letter">${['A','B','C','D'][i]}</span><span>${escapeHtml(o.text)}</span></button>`).join('');
+      $('quizOptions').querySelectorAll('button').forEach(b => b.onclick = () => {
+        if (state.quiz.answered) return; state.quiz.answered = true;
+        const ok = b.dataset.oid === q.item.id;
+        if (ok) { state.quiz.correct++; q.item.mastery = 1; q.item.correct++; } else { state.quiz.wrong.push(q.item); q.item.wrong++; }
+        q.item.updatedAt = Date.now();
+        state.progress[q.item.id] = { mastered: !!q.item.mastery, starred: !!q.item.starred, weak: q.item.wrong > 0, updatedAt: q.item.updatedAt };
+        commitChange('Cập nhật tiến độ Quiz', { snapshot: false, refresh: false });
+        speakText(q.item.en);
+        $('quizOptions').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.oid === q.item.id) x.classList.add('correct'); else if (x.dataset.oid === b.dataset.oid) x.classList.add('wrong'); });
+        const fb = $('quizFeedback'); fb.className = `alert-box ${ok ? 'alert-ok' : 'alert-error'}`; fb.innerHTML = `${ok ? '<strong>Chính xác!</strong>' : '<strong>Chưa đúng!</strong>'} ${escapeHtml(q.item.en)} — ${escapeHtml(q.item.vi)}`;
+        $('quizScoreLive').textContent = `Đúng: ${state.quiz.correct}`;
+        $('quizNextBtn').textContent = state.quiz.idx + 1 >= state.quiz.questions.length ? 'Xem kết quả →' : 'Câu tiếp theo →';
+        $('quizNextBtn').classList.remove('hidden');
+      });
+    }
+
+    // Typing
+    function resetTyping(shuf) { state.typing.list = shuf ? shuffle(getFiltered()) : getFiltered(); state.typing.idx = 0; renderTyping(); }
+    function renderTyping() {
+      const ok = state.typing.list.length > 0; $('typingWrap').classList.toggle('hidden', !ok); $('typingEmpty').innerHTML = ok ? '' : emptyHtml(!state.words.length); if (!ok) return;
+      const w = state.typing.list[state.typing.idx];
+      $('typingGroup').textContent = w.group; $('typingCounter').textContent = `${state.typing.idx + 1} / ${state.typing.list.length}`;
+      $('typingStreak').textContent = `Chuỗi đúng: ${state.typing.streak}`;
+      $('typingMeaning').textContent = w.vi; $('typingMeta').textContent = [w.pos, w.ipa, w.note].filter(Boolean).join(' • ');
+      $('typingInput').value = ''; $('typingInput').disabled = false; $('typingFeedback').classList.add('hidden'); $('typingHintBox').classList.add('hidden'); $('typingNextBtn').classList.add('hidden'); $('typingSubmitBtn').classList.remove('hidden');
+      state.typing.answered = false; state.typing.hintLevel = 0;
+    }
+    function finishTyping(ok, w) {
+      state.typing.answered = true; $('typingInput').disabled = true; $('typingSubmitBtn').classList.add('hidden'); $('typingNextBtn').classList.remove('hidden');
+      const fb = $('typingFeedback'); fb.className = `alert-box ${ok ? 'alert-ok' : 'alert-error'}`; fb.innerHTML = ok ? `<strong>Chính xác!</strong> ${escapeHtml(w.en)}` : `Đáp án: <strong>${escapeHtml(w.en)}</strong>`;
+      if (ok) { state.typing.streak++; w.mastery = 1; w.correct++; } else { state.typing.streak = 0; w.wrong++; }
+      w.updatedAt = Date.now();
+      state.progress[w.id] = { mastered: !!w.mastery, starred: !!w.starred, weak: w.wrong > 0, updatedAt: w.updatedAt };
+      $('typingStreak').textContent = `Chuỗi đúng: ${state.typing.streak}`;
+      commitChange('Cập nhật tiến độ Gõ từ', { snapshot: false, refresh: false });
+    }
+
+    // Matching
+    function startMatchGame() {
+      if (state.match.timer) clearInterval(state.match.timer);
+      const pool = getFiltered(); if (pool.length < 2) { $('matchWrap').classList.add('hidden'); $('matchEmpty').innerHTML = emptyHtml(!state.words.length); return; }
+      $('matchWrap').classList.remove('hidden'); $('matchEmpty').innerHTML = '';
+      const chosen = shuffle(pool).slice(0, Math.min(Number($('matchSize').value) || 6, pool.length));
+      const cards = []; chosen.forEach(w => { cards.push({ key: w.id, side: 'en', text: w.en }); cards.push({ key: w.id, side: 'vi', text: w.vi }); });
+      state.match = { cards: shuffle(cards), selected: [], matched: new Set(), mistakes: 0, moves: 0, seconds: 0, locked: false, timer: null };
+      $('matchTimer').textContent = '00:00'; $('matchMoves').textContent = '0'; $('matchMistakes').textContent = '0'; $('matchWin').classList.add('hidden');
+      state.match.timer = setInterval(() => { state.match.seconds++; $('matchTimer').textContent = `${String(Math.floor(state.match.seconds / 60)).padStart(2,'0')}:${String(state.match.seconds % 60).padStart(2,'0')}`; }, 1000);
+      renderMatchGrid();
+    }
+    function renderMatchGrid(wrong = []) {
+      $('matchGrid').innerHTML = state.match.cards.map((c, i) => {
+        const cl = ['match-card', c.side === 'en' ? 'side-en' : 'side-vi'];
+        if (state.match.matched.has(c.key)) cl.push('matched'); else if (wrong.includes(i)) cl.push('wrong-shake'); else if (state.match.selected.includes(i)) cl.push('selected');
+        return `<button type="button" class="${cl.join(' ')}" data-idx="${i}">${escapeHtml(c.text)}</button>`;
+      }).join('');
+      $('matchGrid').querySelectorAll('button').forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.idx); if (state.match.locked || state.match.matched.has(state.match.cards[i].key)) return;
+        if (state.match.selected.includes(i)) { state.match.selected = state.match.selected.filter(x => x !== i); return renderMatchGrid(); }
+        state.match.selected.push(i);
+        if (state.match.selected.length === 2) {
+          state.match.moves++; $('matchMoves').textContent = state.match.moves;
+          const [a, b2] = state.match.selected;
+          if (state.match.cards[a].key === state.match.cards[b2].key && state.match.cards[a].side !== state.match.cards[b2].side) {
+            state.match.matched.add(state.match.cards[a].key); state.match.selected = []; renderMatchGrid();
+            if (state.match.matched.size === state.match.cards.length / 2) {
+              clearInterval(state.match.timer);
+              $('matchWinText').textContent = `Thời gian: ${$('matchTimer').textContent} • Lượt: ${state.match.moves} • Sai: ${state.match.mistakes}`;
+              $('matchWin').classList.remove('hidden');
+            }
+          } else {
+            state.match.mistakes++; $('matchMistakes').textContent = state.match.mistakes; state.match.locked = true; renderMatchGrid([a, b2]);
+            setTimeout(() => { state.match.selected = []; state.match.locked = false; renderMatchGrid(); }, 480);
+          }
+        } else renderMatchGrid();
+      });
+    }
+
+    /* =====================================================================
+     * 8. COPY TỪ WEB & QUÉT TÀI LIỆU (GEMINI + PDF.JS + TESSERACT V5)
+     * ===================================================================== */
+    const GARBAGE = /^(play|audio|listen|nghe|phát âm|us|uk|save|lưu từ|bookmark|copy|more|share)$/i;
+    function htmlToText(html) {
+      try {
+        const d = new DOMParser().parseFromString(html, 'text/html');
+        d.querySelectorAll('script,style,svg,button,audio,video,nav,footer,header').forEach(e => e.remove());
+        d.querySelectorAll('tr').forEach(tr => tr.replaceWith(d.createTextNode('\n' + [...tr.querySelectorAll('th,td')].map(t => t.textContent.trim()).join('\t') + '\n')));
+        d.querySelectorAll('br').forEach(br => br.replaceWith(d.createTextNode('\n')));
+        d.querySelectorAll('p,div,li,h1,h2,h3,h4,dt,dd').forEach(el => el.insertAdjacentText('beforeend', '\n'));
+        return d.body.textContent || '';
+      } catch (e) { return ''; }
+    }
+    function parseLines(raw, defGrp = '') {
+      const trimmed = (raw || '').trim();
+      $('urlHintBox').classList.toggle('hidden', !/^https?:\/\/\S+$/i.test(trimmed));
+      if (!trimmed || /^https?:\/\/\S+$/i.test(trimmed)) return [];
+      const mode = $('parseModeSelect').value, clean = $('cleanGarbageChk').checked;
+      const lines = trimmed.split(/\r?\n/).map(l => {
+        let s = l.trim(); if (!s) return '';
+        if (clean) { if (GARBAGE.test(s)) return ''; s = s.replace(/^\d+[\.\)]\s+/, '').replace(/^[-•●*]\s*/, '').trim(); }
+        return s;
+      }).filter(Boolean);
+      const out = []; let grp = defGrp || 'Chung';
+      if (mode === 'alt2') {
+        for (let i = 0; i + 1 < lines.length; i += 2) out.push({ selected: true, en: lines[i], vi: lines[i + 1], group: grp, ipa: '', pos: '', note: '' });
+      } else {
+        for (const l of lines) {
+          let p = null;
+          if (mode === 'tab' && l.includes('\t')) p = l.split('\t');
+          else if (mode === 'colon' && l.includes(':')) { const i = l.indexOf(':'); p = [l.slice(0, i), l.slice(i + 1)]; }
+          else if (mode === 'dash' && /\s[-–—]\s/.test(l)) p = l.split(/\s[-–—]\s/);
+          else if (mode === 'eq' && /[=→]/.test(l)) p = l.split(/[=→]/);
+          else if (mode === 'auto') {
+            if (l.includes('\t')) p = l.split('\t');
+            else if (l.includes(':')) { const i = l.indexOf(':'); p = [l.slice(0, i), l.slice(i + 1)]; }
+            else if (/\s[-–—]\s/.test(l)) p = l.split(/\s[-–—]\s/);
+            else if (l.includes('→')) p = l.split('→');
+            else if (l.includes('=')) p = l.split('=');
+          }
+          if (p && p.length >= 2) {
+            let en = p[0].trim(), vi = p.slice(1).join(' - ').trim(), ipa = '', pos = '';
+            const im = en.match(/\/([^\/\n]{1,40})\//); if (im) { ipa = `/${im[1].trim()}/`; en = en.replace(im[0], ' '); }
+            const pm = en.match(/\((v|n|adj|adj|adv|prep|conj)\.?\)/i); if (pm) { pos = pm[0].replace(/[\(\)]/g, ''); en = en.replace(pm[0], ' '); }
+            out.push({ selected: true, en: en.trim(), vi, group: defGrp || grp, ipa, pos, note: '' });
+          } else if (mode === 'auto' && l.length <= 36 && !/[,.!?]/.test(l) && !defGrp) grp = l;
+        }
+      }
+      return out.map(x => state.swappedCols ? { ...x, en: x.vi, vi: x.en } : x).filter(x => x.en && x.vi);
+    }
+
+    function renderPreviewTable() {
+      const m = $('copyPreviewMount'), items = state.previewItems;
+      if (!items.length) { m.innerHTML = `<div class="text-xs text-muted" style="text-align:center;padding:8px;">Chưa có từ nào trong bảng xem trước.</div>`; return; }
+      const sel = items.filter(x => x.selected).length;
+      m.innerHTML = `<div class="preview-wrap"><div class="preview-toolbar"><span class="text-xs font-bold">${items.length} từ</span><button type="button" class="btn btn-sm btn-emerald" ${!sel ? 'disabled' : ''} onclick="commitPreview()">Thêm ${sel} từ</button></div><div class="preview-scroll">${items.map((it, i) => `<div class="preview-item"><div class="flex-between"><input type="checkbox" ${it.selected ? 'checked' : ''} onchange="state.previewItems[${i}].selected=this.checked;renderPreviewTable();" style="width:18px;height:18px;accent-color:var(--primary);" /><button type="button" class="action-icon-btn is-danger" style="width:30px;height:30px;" onclick="state.previewItems.splice(${i},1);renderPreviewTable();">×</button></div><div class="preview-grid"><input class="mini-input" value="${escapeHtml(it.en)}" oninput="state.previewItems[${i}].en=this.value" /><input class="mini-input" value="${escapeHtml(it.vi)}" oninput="state.previewItems[${i}].vi=this.value" /><input class="mini-input" value="${escapeHtml(it.group)}" oninput="state.previewItems[${i}].group=this.value" /></div></div>`).join('')}</div></div>`;
+    }
+    window.commitPreview = () => {
+      const dm = $('dupModeSelect').value, now = Date.now(); let add = 0, upd = 0, skp = 0;
+      state.previewItems.filter(x => x.selected && x.en.trim() && x.vi.trim()).forEach((it, i) => {
+        const ex = state.words.find(w => normKey(w.en) === normKey(it.en));
+        if (ex) {
+          if (dm === 'skip') { skp++; return; }
+          if (dm === 'update') { ex.vi = it.vi.trim(); ex.group = it.group.trim() || ex.group; ex.updatedAt = now + i; upd++; return; }
+        }
+        state.words.push(normalizeWord({ ...it, id: genId('w'), updatedAt: now + i })); add++;
+      });
+      commitChange(`Nhập ${add} từ mới`, { snapshot: true, immediate: true, refresh: true });
+      state.previewItems = []; renderPreviewTable(); $('webPasteArea').value = ''; $('addModal').classList.add('hidden');
+      showToast(`Đã thêm ${add} từ${upd ? `, cập nhật ${upd}` : ''}${skp ? `, bỏ qua ${skp}` : ''}!`, 'success');
+    };
+
+    async function callGemini(parts) {
+      const key = lsGet(K.GEMINI_KEY, '').trim();
+      if (!key) throw new Error('Chưa nhập Gemini API Key trong mục Cài đặt.');
+      const sel = $('geminiModelSelect').value;
+      const models = sel === 'auto' ? ['gemini-3.5-flash-lite', 'gemini-2.5-flash'] : [sel, 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
+      for (const m of [...new Set(models)]) {
+        try {
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json' } })
+          });
+          if (!r.ok) continue;
+          const d = await r.json(); return d?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+        } catch (e) {}
+      }
+      throw new Error('Không gọi được Gemini API (kiểm tra lại Key hoặc mạng).');
+    }
+
+    async function loadFileToCanvas(blob) {
+      const src = window.createImageBitmap ? await createImageBitmap(blob, { imageOrientation: 'from-image' }) : await new Promise((res, rej) => { const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => res(img); img.onerror = rej; img.src = ev.target.result; }; r.readAsDataURL(blob); });
+      const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight, sc = Math.min(1, 2000 / Math.max(w, h));
+      const c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(src, 0, 0, c.width, c.height);
+      if (src.close) src.close();
+      state.scan.sourceBitmap = c; state.scan.rotation = 0; state.scan.crop = 'full'; state.scan.bw = false;
+      $('scanWorkspace').classList.remove('hidden'); renderScanCanvas();
+    }
+    function renderScanCanvas() {
+      const s = state.scan.sourceBitmap; if (!s) return null;
+      const deg = ((state.scan.rotation % 360) + 360) % 360, sw = deg === 90 || deg === 270;
+      const rc = document.createElement('canvas'); rc.width = sw ? s.height : s.width; rc.height = sw ? s.width : s.height;
+      const rCtx = rc.getContext('2d'); rCtx.fillStyle = '#fff'; rCtx.fillRect(0, 0, rc.width, rc.height);
+      rCtx.translate(rc.width / 2, rc.height / 2); rCtx.rotate(deg * Math.PI / 180); rCtx.drawImage(s, -s.width / 2, -s.height / 2);
+      const sx = state.scan.crop === 'right' ? Math.floor(rc.width / 2) : 0;
+      const cw = state.scan.crop === 'full' ? rc.width : Math.floor(rc.width / 2);
+      const out = $('scanPreviewCanvas'); out.width = cw; out.height = rc.height;
+      const oCtx = out.getContext('2d'); oCtx.drawImage(rc, sx, 0, cw, rc.height, 0, 0, cw, rc.height);
+      if (state.scan.bw) {
+        const d = oCtx.getImageData(0, 0, cw, rc.height);
+        for (let i = 0; i < d.data.length; i += 4) { const g = 0.299 * d.data[i] + 0.587 * d.data[i + 1] + 0.114 * d.data[i + 2]; const v = g > 145 ? 255 : Math.max(0, (g - 40) * 1.4); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; }
+        oCtx.putImageData(d, 0, 0);
+      }
+      return out;
+    }
+    async function handleScanFile(file) {
+      if (!file) return;
+      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+        $('scanProgressWrap').classList.remove('hidden'); $('scanProgressText').textContent = 'Đang tải pdf.js...';
+        try {
+          await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', () => !!window.pdfjsLib);
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          state.scan.pdfDoc = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+          state.scan.pdfPage = 1; $('pdfControls').classList.remove('hidden'); await renderPdfPage(1);
+        } catch (e) { $('scanErrorBox').textContent = e.message; $('scanErrorBox').classList.remove('hidden'); }
+        finally { $('scanProgressWrap').classList.add('hidden'); }
+      } else { $('pdfControls').classList.add('hidden'); await loadFileToCanvas(file); }
+    }
+    async function renderPdfPage(p) {
+      state.scan.pdfPage = Math.max(1, Math.min(state.scan.pdfDoc.numPages, p));
+      $('pdfPageLabel').textContent = `Trang ${state.scan.pdfPage} / ${state.scan.pdfDoc.numPages}`;
+      const page = await state.scan.pdfDoc.getPage(state.scan.pdfPage), vp = page.getViewport({ scale: 1.7 });
+      const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      state.scan.sourceBitmap = c; $('scanWorkspace').classList.remove('hidden'); renderScanCanvas();
+    }
+
+    let confirmFn = null;
+    function openConfirm(t, m, fn) { $('confirmTitle').textContent = t; $('confirmMsg').textContent = m; confirmFn = fn; $('confirmModal').classList.remove('hidden'); }
+    window.openAddModal = (tab = 'copyweb') => { $('addModal').classList.remove('hidden'); switchMTab(tab); renderPreviewTable(); };
+    window.openEditModal = id => {
+      const w = state.words.find(x => x.id === id); if (!w) return;
+      $('editId').value = w.id; $('editEn').value = w.en; $('editVi').value = w.vi; $('editGroup').value = w.group; $('editPos').value = w.pos; $('editIpa').value = w.ipa; $('editNote').value = w.note;
+      $('editModal').classList.remove('hidden');
+    };
+    function switchMTab(t) { document.querySelectorAll('[data-mtab]').forEach(b => b.classList.toggle('active', b.dataset.mtab === t)); document.querySelectorAll('.mtab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `mtab-${t}`)); }
+    function switchSTab(t) { document.querySelectorAll('[data-stab]').forEach(b => b.classList.toggle('active', b.dataset.stab === t)); document.querySelectorAll('.stab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `stab-${t}`)); if (t === 'snapshots') renderSnapshotsList(); }
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(getSnapshotPayload(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vocablab_toeic_backup.json'; a.click();
+      showToast('Đã tải file sao lưu (.json)!', 'success');
+    }
+
+    /* =====================================================================
+     * 9. STARTUP, SELF-HEALING INDEXEDDB RECOVERY & MULTI-TAB SYNC
+     * ===================================================================== */
+    async function init() {
+      // Load settings & log
+      state.resetAt = Number(lsGet(K.RESET_AT, '0')) || 0;
+      try { state.deleted = JSON.parse(lsGet(K.DELETED, '{}')) || {}; } catch (e) { state.deleted = {}; }
+      try { state.progress = JSON.parse(lsGet(K.PROGRESS, '{}')) || {}; } catch (e) { state.progress = {}; }
+      try { state.quizHistory = JSON.parse(lsGet(K.QUIZ_HIST, '[]')) || []; } catch (e) { state.quizHistory = []; }
+      try { state.settings = { theme: 'light', accent: 'en-US', shuffle: false, updatedAt: 0, ...JSON.parse(lsGet(K.SETTINGS, '{}')) }; } catch (e) {}
+      try { state.sync.log = JSON.parse(lsGet(K.LOG, '[]')) || []; } catch (e) {}
+      state.sync.lastSync = Number(lsGet(K.LAST_SYNC, '0')) || 0;
+      state.roomId = lsGet(K.ROOM_ID) || randomBase62(28); lsSet(K.ROOM_ID, state.roomId);
+
+      // Read localStorage words OR self-heal from IndexedDB Vault
+      const isInit = lsGet(K.INIT) === 'true';
+      let localWords = null;
+      if (isInit) {
+        try { const parsed = JSON.parse(lsGet(K.WORDS, '[]')); if (Array.isArray(parsed)) localWords = parsed.map(w => normalizeWord(w)); } catch (e) {}
+      }
+      const vaultPayload = await VaultDB.loadVault();
+
+      if (localWords !== null) {
+        state.words = localWords;
+        // If localStorage unexpectedly lost words while resetAt didn't wipe them
+        if (localWords.length === 0 && vaultPayload && (vaultPayload.words || []).length > 0 && (vaultPayload.resetAt || 0) >= state.resetAt && state.resetAt === 0) {
+          state.words = vaultPayload.words.map(w => normalizeWord(w));
+          state.progress = vaultPayload.progress || {};
+          writeLocalStorage(getSnapshotPayload());
+          showToast('Đã tự động khôi phục dữ liệu từ kho dự phòng IndexedDB', 'info');
+          addLog('Tự động khôi phục dữ liệu từ IndexedDB Vault');
+        }
+      } else if (vaultPayload && Array.isArray(vaultPayload.words)) {
+        state.words = vaultPayload.words.map(w => normalizeWord(w));
+        state.deleted = vaultPayload.deleted || {};
+        state.resetAt = Number(vaultPayload.resetAt) || 0;
+        state.progress = vaultPayload.progress || {};
+        state.quizHistory = vaultPayload.quizHistory || [];
+        writeLocalStorage(getSnapshotPayload());
+        showToast('Đã tự động khôi phục dữ liệu từ kho dự phòng IndexedDB', 'info');
+        addLog('Tự động khôi phục dữ liệu từ IndexedDB Vault');
+      } else {
+        state.words = buildDefaultWords();
+        writeLocalStorage(getSnapshotPayload());
+        await VaultDB.saveVault(getSnapshotPayload());
+        await VaultDB.addSnapshot('Khởi tạo 73 từ Track 6 mặc định', getSnapshotPayload(), simpleHash(JSON.stringify(state.words)));
+      }
+
+      // Hash pairing (#pair=...) read & immediately stripped
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#pair=')) {
+        try {
+          const d = JSON.parse(fromB64Url(hash.slice(6)));
+          if (d.r && d.r.length >= 20) { state.roomId = d.r; lsSet(K.ROOM_ID, d.r); }
+          if (d.c && d.c.apiKey) lsSet(K.FB_CONFIG, JSON.stringify(d.c));
+          showToast('Đã tự động ghép nối thiết bị!', 'success');
+        } catch (e) {}
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      }
+
+      // Layer 4a: Same-device Multi-tab Sync via BroadcastChannel + storage event
+      if ('BroadcastChannel' in window) {
+        state.sync.bc = new BroadcastChannel('vocablab_live_sync');
+        state.sync.bc.onmessage = e => {
+          if (e.data?.type !== 'SYNC') return;
+          const m = mergeDatasets(getSnapshotPayload(), e.data.payload);
+          state.words = m.words; state.deleted = m.deleted; state.resetAt = m.resetAt;
+          state.progress = m.progress; state.quizHistory = m.quizHistory; state.settings = m.settings;
+          writeLocalStorage(m); applySettingsUI(); refreshAll();
+        };
+      }
+      window.addEventListener('storage', e => {
+        if (e.key === K.WORDS && e.newValue !== null) {
+          try { state.words = JSON.parse(e.newValue).map(w => normalizeWord(w)); refreshAll(); } catch (err) {}
+        }
+      });
+
+      // Apply UI state
+      applySettingsUI();
+      $('roomIdInput').value = state.roomId;
+      $('fbConfigInput').value = lsGet(K.FB_CONFIG, '');
+      $('geminiKeyInput').value = lsGet(K.GEMINI_KEY, '');
+      $('gistTokenInput').value = lsGet(K.GIST_TOKEN, '');
+      $('gistIdInput').value = lsGet(K.GIST_ID, '');
+      refreshAll(); renderLogList(); updateLayerBadges(); updateEmbeddedTagPreview();
+
+      // Header & Modals
+      $('openSyncBtn').onclick = () => { updateLayerBadges(); renderLogList(); renderSnapshotsList(); MiniQR.drawToCanvas($('cloudQrCanvas'), buildPairUrl()); updateEmbeddedTagPreview(); $('syncModal').classList.remove('hidden'); };
+      $('closeSyncModalBtn').onclick = () => $('syncModal').classList.add('hidden');
+      $('openAddModalBtn').onclick = () => window.openAddModal('copyweb');
+      $('closeAddModalBtn').onclick = () => $('addModal').classList.add('hidden');
+      $('voiceAccentSelect').onchange = e => { state.settings.accent = e.target.value; state.settings.updatedAt = Date.now(); commitChange('Đổi giọng đọc', { snapshot: false }); };
+      $('themeToggleBtn').onclick = () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; state.settings.updatedAt = Date.now(); applySettingsUI(); commitChange('Đổi giao diện Sáng/Tối', { snapshot: false }); };
+      document.querySelectorAll('.mode-tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+      document.querySelectorAll('[data-mtab]').forEach(b => b.onclick = () => switchMTab(b.dataset.mtab));
+      document.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => switchSTab(b.dataset.stab));
+
+      // Sync Modal Actions
+      $('clearSyncLogBtn').onclick = () => { state.sync.log = []; lsSet(K.LOG, '[]'); renderLogList(); };
+      $('regenRoomBtn').onclick = () => { state.roomId = randomBase62(28); lsSet(K.ROOM_ID, state.roomId); $('roomIdInput').value = state.roomId; MiniQR.drawToCanvas($('cloudQrCanvas'), buildPairUrl()); updateEmbeddedTagPreview(); if (state.fb.user) { attachFirebaseListener(); pushFirebase('Đổi Room ID'); } showToast('Đã tạo mã phòng mới!', 'success'); };
+      $('saveRoomBtn').onclick = () => { const r = $('roomIdInput').value.trim(); if (r.length < 20) return showToast('Room ID phải >= 20 ký tự.', 'warning'); state.roomId = r; lsSet(K.ROOM_ID, r); MiniQR.drawToCanvas($('cloudQrCanvas'), buildPairUrl()); updateEmbeddedTagPreview(); if (state.fb.user) { attachFirebaseListener(); pullFirebase(); } else initFirebase(); };
+      $('copyCloudPairBtn').onclick = () => copyText(buildPairUrl(), 'Đã sao chép link ghép nối!');
+      $('copyRulesBtn').onclick = () => copyText($('fsRulesPre').textContent, 'Đã sao chép Firestore Rules!');
+      $('copyEmbeddedTagBtn').onclick = () => copyText(updateEmbeddedTagPreview(), 'Đã sao chép thẻ cấu hình JSON!');
+      $('fbSaveConfigBtn').onclick = () => {
+        const p = parseFirebaseConfigInput($('fbConfigInput').value); if (!p) return showToast('Cấu hình Firebase không hợp lệ (cần apiKey, projectId, appId).', 'error');
+        lsSet(K.FB_CONFIG, JSON.stringify(p)); state.fb.app = null; state.fb.user = null; initFirebase();
+      };
+      $('fbClearConfigBtn').onclick = () => { lsDel(K.FB_CONFIG); $('fbConfigInput').value = ''; state.fbConfig = null; state.sync.cloudReady = false; updateLayerBadges(); updateEmbeddedTagPreview(); showToast('Đã xóa cấu hình Firebase cục bộ.', 'info'); };
+      $('bakeHtmlBtn').onclick = async () => {
+        const tag = updateEmbeddedTagPreview();
+        try {
+          if (!/^https?:$/i.test(window.location.protocol)) throw new Error('Hãy sao chép thẻ cấu hình bên dưới khi đang xem trước offline.');
+          const html = await (await fetch(window.location.href)).text();
+          const replaced = html.replace(/<script\s+type="application\/json"\s+id="embedded-sync-config">[\s\S]*?<\/script>/i, tag);
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([replaced], { type: 'text/html;charset=utf-8' })); a.download = 'vocablab_toeic.html'; a.click();
+          showToast('Đã tải file HTML gắn sẵn đồng bộ!', 'success');
+        } catch (e) { copyText(tag, 'Đã tự sao chép thẻ cấu hình JSON để bạn dán thủ công!'); }
+      };
+      $('syncExportJsonBtn').onclick = exportJson;
+      $('syncImportJsonInput').onchange = e => {
+        const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
+        r.onload = ev => { try { state.pendingImportData = JSON.parse(ev.target.result); $('syncImportChoices').classList.remove('hidden'); showToast('Đã đọc file sao lưu.', 'info'); } catch (err) { showToast('File JSON không hợp lệ.', 'error'); } };
+        r.readAsText(f); e.target.value = '';
+      };
+      $('syncImportMergeBtn').onclick = () => {
+        if (!state.pendingImportData) return;
+        const m = mergeDatasets(getSnapshotPayload(), state.pendingImportData);
+        state.words = m.words; state.deleted = m.deleted; state.resetAt = m.resetAt; state.progress = m.progress; state.quizHistory = m.quizHistory;
+        commitChange('Gộp file sao lưu JSON', { snapshot: true, immediate: true, refresh: true });
+        state.pendingImportData = null; $('syncImportChoices').classList.add('hidden'); showToast('Đã gộp dữ liệu!', 'success');
+      };
+      $('syncImportReplaceBtn').onclick = () => {
+        if (!state.pendingImportData) return;
+        state.words = (state.pendingImportData.words || []).map(w => normalizeWord(w)); state.resetAt = Date.now(); state.deleted = {};
+        commitChange('Thay thế từ file JSON', { snapshot: true, immediate: true, refresh: true });
+        state.pendingImportData = null; $('syncImportChoices').classList.add('hidden'); showToast('Đã thay thế dữ liệu!', 'success');
+      };
+      $('gistSaveBtn').onclick = () => { lsSet(K.GIST_TOKEN, $('gistTokenInput').value.trim()); lsSet(K.GIST_ID, $('gistIdInput').value.trim()); updateLayerBadges(); flushBackgroundSync('Bật GitHub Gist', false); };
+      $('gistDisconnectBtn').onclick = () => { lsDel(K.GIST_TOKEN); lsDel(K.GIST_ID); $('gistTokenInput').value = ''; $('gistIdInput').value = ''; updateLayerBadges(); showToast('Đã xóa Token GitHub.', 'info'); };
+
+      // Filters & List Actions
+      $('globalSearch').oninput = e => { state.filters.search = e.target.value; refreshAll(); };
+      $('filterGroup').onchange = e => { state.filters.group = e.target.value; refreshAll(); };
+      $('filterStatus').onchange = e => { state.filters.status = e.target.value; refreshAll(); };
+      $('selectAllBtn').onclick = () => { getFiltered().forEach(w => state.selectedIds.add(w.id)); renderList(); updateFloatingBar(); };
+      $('cancelSelectBtn').onclick = () => { state.selectedIds.clear(); renderList(); updateFloatingBar(); };
+      $('deleteSelectedBtn').onclick = () => { const n = state.selectedIds.size; openConfirm(`Xóa ${n} từ đã chọn?`, 'Thay đổi sẽ tự động sao lưu & đồng bộ.', () => { const now = Date.now(); state.selectedIds.forEach(id => state.deleted[id] = now); state.words = state.words.filter(w => !state.selectedIds.has(w.id)); state.selectedIds.clear(); commitChange(`Xóa hàng loạt ${n} từ`, { snapshot: true, immediate: true, refresh: true }); }); };
+      $('deleteGroupBtn').onclick = () => { if (state.filters.group !== 'all') window.confirmDeleteGroup(state.filters.group); };
+      $('deleteAllBtn').onclick = () => { $('deleteAllText').innerHTML = `Bạn sắp xóa toàn bộ <strong>${state.words.length} từ</strong>.`; $('deleteAllModal').classList.remove('hidden'); };
+      $('deleteAllBackupBtn').onclick = exportJson;
+      $('deleteAllCancelBtn').onclick = () => $('deleteAllModal').classList.add('hidden');
+      $('deleteAllConfirmBtn').onclick = () => { state.words = []; state.selectedIds.clear(); state.deleted = {}; state.resetAt = Date.now(); $('deleteAllModal').classList.add('hidden'); commitChange('Xóa toàn bộ từ', { snapshot: true, immediate: true, refresh: true }); showToast('Đã xóa toàn bộ từ!', 'success'); };
+      $('restoreBtn').onclick = () => $('restoreModal').classList.remove('hidden');
+      $('restoreCancelBtn').onclick = () => $('restoreModal').classList.add('hidden');
+      $('restoreReplaceBtn').onclick = () => { const now = Date.now(); state.words = buildDefaultWords().map((w, i) => ({ ...w, updatedAt: now + i })); state.deleted = {}; state.resetAt = now; $('restoreModal').classList.add('hidden'); commitChange('Khôi phục 73 từ Track 6 (Thay thế)', { snapshot: true, immediate: true, refresh: true }); showToast('Đã khôi phục 73 từ!', 'success'); };
+      $('restoreMergeBtn').onclick = () => { const now = Date.now(); let c = 0; buildDefaultWords().forEach((w, i) => { if (!state.words.some(x => normKey(x.en) === normKey(w.en))) { delete state.deleted[w.id]; state.words.push({ ...w, updatedAt: now + i }); c++; } }); $('restoreModal').classList.add('hidden'); commitChange(`Khôi phục gộp ${c} từ Track 6`, { snapshot: true, immediate: true, refresh: true }); showToast(`Đã gộp ${c} từ!`, 'success'); };
+      $('confirmCancelBtn').onclick = () => { $('confirmModal').classList.add('hidden'); confirmFn = null; };
+      $('confirmOkBtn').onclick = () => { const f = confirmFn; $('confirmModal').classList.add('hidden'); confirmFn = null; if (f) f(); };
+
+      // Flashcard, Quiz, Typing, Match events
+      $('fcScene').onclick = e => { if (!e.target.closest('button')) { state.fc.flipped = !state.fc.flipped; renderFlashcard(); } };
+      $('fcStarBtn').onclick = () => { const w = state.fc.list[state.fc.idx]; if (w) window.toggleStar(w.id); };
+      $('fcSpeakFront').onclick = () => { const w = state.fc.list[state.fc.idx]; if (w) speakText(w.en); };
+      $('fcSpeakBack').onclick = () => { const w = state.fc.list[state.fc.idx]; if (w) speakText(w.en); };
+      $('fcDirBtn').onclick = e => { state.fc.dir = state.fc.dir === 'en-vi' ? 'vi-en' : 'en-vi'; e.target.textContent = state.fc.dir === 'en-vi' ? 'Anh → Việt' : 'Việt → Anh'; state.fc.flipped = false; renderFlashcard(); };
+      $('fcShuffleBtn').onclick = () => { state.settings.shuffle = !state.settings.shuffle; state.settings.updatedAt = Date.now(); resetFlashcard(true); commitChange('Xáo trộn Flashcard', { snapshot: false }); showToast('Đã xáo trộn thẻ!', 'info'); };
+      $('fcPrevBtn').onclick = () => { if (!state.fc.list.length) return; state.fc.idx = (state.fc.idx - 1 + state.fc.list.length) % state.fc.list.length; state.fc.flipped = false; renderFlashcard(); };
+      $('fcNextBtn').onclick = () => { if (!state.fc.list.length) return; state.fc.idx = (state.fc.idx + 1) % state.fc.list.length; state.fc.flipped = false; renderFlashcard(); };
+      $('fcMasterBtn').onclick = () => { const w = state.fc.list[state.fc.idx]; if (!w) return; w.mastery = 1; w.updatedAt = Date.now(); state.progress[w.id] = { mastered: true, starred: !!w.starred, weak: w.wrong > 0, updatedAt: w.updatedAt }; commitChange(`Đã thuộc "${w.en}"`, { snapshot: false }); $('fcNextBtn').click(); };
+      $('fcUnmasterBtn').onclick = () => { const w = state.fc.list[state.fc.idx]; if (!w) return; w.mastery = 0; w.wrong++; w.updatedAt = Date.now(); state.progress[w.id] = { mastered: false, starred: !!w.starred, weak: true, updatedAt: w.updatedAt }; commitChange(`Cần ôn "${w.en}"`, { snapshot: false }); $('fcNextBtn').click(); };
+      let tx = 0; $('fcScene').addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+      $('fcScene').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) { if (dx < 0) $('fcNextBtn').click(); else $('fcPrevBtn').click(); } }, { passive: true });
+      document.addEventListener('keydown', e => {
+        if (state.activeTab !== 'flashcard' || e.target.matches('input,textarea,select') || !$('addModal').classList.contains('hidden')) return;
+        if (e.code === 'Space') { e.preventDefault(); state.fc.flipped = !state.fc.flipped; renderFlashcard(); }
+        if (e.key === 'ArrowRight') $('fcNextBtn').click();
+        if (e.key === 'ArrowLeft') $('fcPrevBtn').click();
+      });
+
+      $('startQuizBtn').onclick = () => startQuiz(getFiltered());
+      $('quizSpeakBtn').onclick = () => { const q = state.quiz.questions[state.quiz.idx]; if (q) speakText(q.item.en); };
+      $('quizNextBtn').onclick = () => {
+        if (state.quiz.idx + 1 >= state.quiz.questions.length) {
+          $('quizActive').classList.add('hidden'); $('quizResult').classList.remove('hidden');
+          const t = state.quiz.questions.length || 1, sc = ((state.quiz.correct / t) * 10).toFixed(1);
+          $('quizFinalScore').textContent = `${sc} / 10`; $('quizFinalSummary').textContent = `Đúng ${state.quiz.correct} / ${t} câu.`;
+          state.quizHistory.unshift({ id: genId('q'), ts: Date.now(), score10: sc, correct: state.quiz.correct, total: t, dir: state.quiz.dir });
+          state.quizHistory = state.quizHistory.slice(0, 50);
+          commitChange(`Hoàn thành Quiz (${sc}/10)`, { snapshot: false });
+          $('quizWrongWrap').classList.toggle('hidden', !state.quiz.wrong.length);
+          $('quizRetryWrongBtn').classList.toggle('hidden', state.quiz.wrong.length < 4);
+          $('quizWrongList').innerHTML = state.quiz.wrong.map(w => `<div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--border);"><span><strong>${escapeHtml(w.en)}</strong> — ${escapeHtml(w.vi)}</span><button class="action-icon-btn" onclick="speakById('${w.id}')">Nghe</button></div>`).join('');
+        } else { state.quiz.idx++; renderQuizQ(); }
+      };
+      $('quizQuitBtn').onclick = () => { $('quizActive').classList.add('hidden'); $('quizSetup').classList.remove('hidden'); renderQuizHistory(); };
+      $('quizRestartBtn').onclick = () => { $('quizResult').classList.add('hidden'); $('quizSetup').classList.remove('hidden'); renderQuizHistory(); };
+      $('quizRetryWrongBtn').onclick = () => startQuiz([...state.quiz.wrong]);
+
+      $('typingForm').onsubmit = e => { e.preventDefault(); if (state.typing.answered) return $('typingNextBtn').click(); const w = state.typing.list[state.typing.idx]; if (!w) return; const v = $('typingInput').value.toLowerCase().trim(); if (!v) return; finishTyping(v === w.en.toLowerCase().trim() || v === w.en.toLowerCase().replace(/\[.*?\]|\(.*?\)/g, '').trim(), w); };
+      $('typingHintBtn').onclick = () => { const w = state.typing.list[state.typing.idx]; if (!w) return; const c = w.en.replace(/\[.*?\]|\(.*?\)/g, '').trim(); state.typing.hintLevel++; $('typingHintBox').classList.remove('hidden'); const s = state.typing.hintLevel === 1 ? 1 : Math.ceil(c.length / 2); $('typingHintBox').textContent = c.slice(0, s) + ' _'.repeat(Math.max(0, c.length - s)); };
+      $('typingSpeakBtn').onclick = () => { const w = state.typing.list[state.typing.idx]; if (w) speakText(w.en); };
+      $('typingRevealBtn').onclick = () => { const w = state.typing.list[state.typing.idx]; if (w && !state.typing.answered) finishTyping(false, w); };
+      $('typingNextBtn').onclick = () => { state.typing.idx = (state.typing.idx + 1) % state.typing.list.length; renderTyping(); };
+      $('matchSize').onchange = startMatchGame; $('matchNewBtn').onclick = startMatchGame; $('matchAgainBtn').onclick = startMatchGame;
+
+      // Add Modal events
+      $('manEn').oninput = e => $('manDupWarn').classList.toggle('hidden', !state.words.some(x => normKey(x.en) === normKey(e.target.value)));
+      $('mtab-manual').onsubmit = e => {
+        e.preventDefault(); const w = normalizeWord({ id: genId('m'), en: $('manEn').value, vi: $('manVi').value, group: $('manGroup').value || 'Chung', pos: $('manPos').value, ipa: $('manIpa').value, note: $('manNote').value });
+        state.words.push(w); commitChange(`Thêm từ "${w.en}"`, { snapshot: true, refresh: true });
+        $('mtab-manual').reset(); $('manDupWarn').classList.add('hidden'); showToast(`Đã thêm "${w.en}"!`, 'success');
+        if (e.submitter?.dataset.action === 'close') $('addModal').classList.add('hidden'); else $('manEn').focus();
+      };
+      const pa = $('webPasteArea');
+      pa.addEventListener('paste', e => { const h = e.clipboardData?.getData('text/html'); if (h) { e.preventDefault(); pa.value = htmlToText(h) || e.clipboardData?.getData('text/plain') || ''; } setTimeout(() => { state.previewItems = parseLines(pa.value, $('pasteGroupInput').value.trim()); renderPreviewTable(); }, 20); });
+      pa.oninput = () => { state.previewItems = parseLines(pa.value, $('pasteGroupInput').value.trim()); renderPreviewTable(); };
+      $('pasteClipboardBtn').onclick = async () => { try { pa.value = await navigator.clipboard.readText(); pa.oninput(); } catch (e) { pa.focus(); showToast('Nhấn giữ → Dán hoặc Ctrl+V vào ô.', 'warning'); } };
+      $('clearPasteBtn').onclick = () => { pa.value = ''; state.previewItems = []; renderPreviewTable(); };
+      $('parseModeSelect').onchange = () => pa.oninput(); $('pasteGroupInput').oninput = () => pa.oninput(); $('cleanGarbageChk').onchange = () => pa.oninput();
+      $('swapColsBtn').onclick = () => { state.swappedCols = !state.swappedCols; pa.oninput(); };
+      $('aiParseTextBtn').onclick = async () => {
+        if (!pa.value.trim()) return;
+        try { const out = await callGemini([{ text: `Trích xuất từ vựng Anh-Việt JSON array [{"en":"","vi":"","group":"","pos":"","ipa":"","note":""}]:\n\n${pa.value}` }]); state.previewItems = JSON.parse(out.replace(/^```json|```$/g, '').trim()).map(x => ({ selected: true, ...x })); renderPreviewTable(); showToast(`AI tách ${state.previewItems.length} từ!`, 'success'); }
+        catch (err) { showToast(err.message, 'error'); }
+      };
+      $('bulkAddBtn').onclick = () => {
+        const items = parseLines($('bulkTextArea').value, $('bulkGroupInput').value.trim() || 'Chung');
+        if (!items.length) return showToast('Chưa nhận diện được dòng nào.', 'warning');
+        const now = Date.now(); items.forEach((it, i) => state.words.push(normalizeWord({ ...it, id: genId('b'), updatedAt: now + i })));
+        commitChange(`Thêm nhanh ${items.length} từ`, { snapshot: true, immediate: true, refresh: true });
+        $('bulkTextArea').value = ''; $('addModal').classList.add('hidden'); showToast(`Đã thêm ${items.length} từ!`, 'success');
+      };
+
+      $('toggleKeyVisBtn').onclick = () => { const i = $('geminiKeyInput'); i.type = i.type === 'password' ? 'text' : 'password'; };
+      $('saveKeyBtn').onclick = () => { lsSet(K.GEMINI_KEY, $('geminiKeyInput').value.trim()); lsSet(K.GEMINI_MODEL, $('geminiModelSelect').value); showToast('Đã lưu Gemini Key!', 'success'); };
+      $('pickFileBtn').onclick = () => $('scanFileInput').click();
+      $('openCameraBtn').onclick = async () => {
+        if (!navigator.mediaDevices?.getUserMedia) return $('scanCameraFallbackInput').click();
+        try { state.scan.cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: state.scan.facingMode } }, audio: false }); $('cameraVideo').srcObject = state.scan.cameraStream; $('cameraModal').classList.remove('hidden'); }
+        catch (e) { $('scanCameraFallbackInput').click(); }
+      };
+      $('closeCameraBtn').onclick = () => { if (state.scan.cameraStream) state.scan.cameraStream.getTracks().forEach(t => t.stop()); $('cameraModal').classList.add('hidden'); };
+      $('switchCameraBtn').onclick = () => { state.scan.facingMode = state.scan.facingMode === 'environment' ? 'user' : 'environment'; $('closeCameraBtn').click(); $('openCameraBtn').click(); };
+      $('capturePhotoBtn').onclick = () => { const v = $('cameraVideo'), c = document.createElement('canvas'); c.width = v.videoWidth || 1280; c.height = v.videoHeight || 960; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); $('closeCameraBtn').click(); c.toBlob(b => b && handleScanFile(b), 'image/jpeg', 0.9); };
+      $('scanFileInput').onchange = e => { handleScanFile(e.target.files?.[0]); e.target.value = ''; };
+      $('scanCameraFallbackInput').onchange = e => { handleScanFile(e.target.files?.[0]); e.target.value = ''; };
+      $('rotLeftBtn').onclick = () => { state.scan.rotation -= 90; renderScanCanvas(); };
+      $('rotRightBtn').onclick = () => { state.scan.rotation += 90; renderScanCanvas(); };
+      document.querySelectorAll('.crop-btn').forEach(b => b.onclick = () => { state.scan.crop = b.dataset.crop; document.querySelectorAll('.crop-btn').forEach(x => x.classList.toggle('active', x === b)); renderScanCanvas(); });
+      $('bwToggleBtn').onclick = () => { state.scan.bw = !state.scan.bw; $('bwToggleBtn').classList.toggle('active', state.scan.bw); renderScanCanvas(); };
+      $('clearScanBtn').onclick = () => { state.scan.sourceBitmap = null; $('scanWorkspace').classList.add('hidden'); $('pdfControls').classList.add('hidden'); };
+      $('pdfPrevBtn').onclick = () => renderPdfPage(state.scan.pdfPage - 1);
+      $('pdfNextBtn').onclick = () => renderPdfPage(state.scan.pdfPage + 1);
+      $('pdfExtractTextBtn').onclick = async () => { const page = await state.scan.pdfDoc.getPage(state.scan.pdfPage); const txt = (await page.getTextContent()).items.map(it => it.str + (it.hasEOL ? '\n' : ' ')).join('').trim(); pa.value = txt; pa.oninput(); switchMTab('copyweb'); };
+      $('scanWithGeminiBtn').onclick = async () => {
+        const c = renderScanCanvas(); if (!c) return;
+        $('scanProgressWrap').classList.remove('hidden'); $('scanProgressText').textContent = 'Đang quét bằng AI Gemini...'; $('scanProgressFill').style.width = '60%';
+        try {
+          const out = await callGemini([{ text: 'Trích xuất từ vựng Anh-Việt JSON array [{"en":"","vi":"","group":"","pos":"","ipa":"","note":""}]:' }, { inlineData: { mimeType: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] } }]);
+          state.previewItems = JSON.parse(out.replace(/^```json|```$/g, '').trim()).map(x => ({ selected: true, ...x })); renderPreviewTable(); switchMTab('copyweb'); showToast(`Nhận diện ${state.previewItems.length} từ!`, 'success');
+        } catch (err) { $('scanErrorBox').textContent = err.message; $('scanErrorBox').classList.remove('hidden'); }
+        finally { $('scanProgressWrap').classList.add('hidden'); }
+      };
+      $('scanWithOcrBtn').onclick = async () => {
+        const c = renderScanCanvas(); if (!c) return;
+        $('scanProgressWrap').classList.remove('hidden'); $('cancelScanBtn').classList.remove('hidden');
+        try {
+          await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js', () => !!window.Tesseract);
+          const wk = await window.Tesseract.createWorker('eng+vie', 1, { logger: m => { if (m.status === 'recognizing text') { const p = Math.round((m.progress || 0) * 100); $('scanProgressFill').style.width = `${p}%`; $('scanProgressText').textContent = `OCR: ${p}%`; } } });
+          state.scan.ocrWorker = wk;
+          const res = await Promise.race([wk.recognize(c), new Promise((_, rej) => setTimeout(() => rej(new Error('Quá thời gian OCR (90 giây).')), 90000))]);
+          await wk.terminate(); state.scan.ocrWorker = null;
+          pa.value = res?.data?.text || ''; pa.oninput(); switchMTab('copyweb'); showToast('OCR hoàn tất!', 'success');
+        } catch (err) { $('scanErrorBox').textContent = err.message; $('scanErrorBox').classList.remove('hidden'); }
+        finally { $('scanProgressWrap').classList.add('hidden'); $('cancelScanBtn').classList.add('hidden'); }
+      };
+      $('cancelScanBtn').onclick = async () => { if (state.scan.ocrWorker) try { await state.scan.ocrWorker.terminate(); } catch (e) {} $('scanProgressWrap').classList.add('hidden'); };
+
+      $('closeEditBtn').onclick = () => $('editModal').classList.add('hidden');
+      $('cancelEditBtn').onclick = () => $('editModal').classList.add('hidden');
+      $('editForm').onsubmit = e => {
+        e.preventDefault(); const w = state.words.find(x => x.id === $('editId').value);
+        if (w) { Object.assign(w, { en: $('editEn').value.trim(), vi: $('editVi').value.trim(), group: $('editGroup').value.trim() || 'Chung', pos: $('editPos').value.trim(), ipa: $('editIpa').value.trim(), note: $('editNote').value.trim(), updatedAt: Date.now() }); commitChange(`Chỉnh sửa "${w.en}"`, { snapshot: true, refresh: true }); showToast('Đã lưu thay đổi!', 'success'); }
+        $('editModal').classList.add('hidden');
+      };
+
+      // Zero-touch automatic flush on tab hide, close, and reconnect
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && state.sync.dirty) flushBackgroundSync('Ẩn ứng dụng', false);
+        else if (document.visibilityState === 'visible' && state.fb.user) pullFirebase();
+      });
+      window.addEventListener('pagehide', () => { if (state.sync.dirty) flushBackgroundSync('Đóng trang', false); });
+      window.addEventListener('beforeunload', () => { if (state.sync.dirty) writeLocalStorage(getSnapshotPayload()); });
+      window.addEventListener('online', () => { if (state.sync.dirty) flushBackgroundSync('Có mạng trở lại', false); if (state.fb.user) pullFirebase(); });
+      window.addEventListener('offline', () => setPillState('state-offline', 'Đang chờ mạng · Đã sao lưu trên máy'));
+
+      // Boot Cloud Auto-Sync silently
+      await initFirebase();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
